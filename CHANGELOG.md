@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Automatic training
+
+Moved Stage 1 to the bridge entrance and clustered eight bags by spawn. Replaced click and hold controls with automatic marked zones. Studio version 54 only.
+
 ### 2026-12-30 · Academy Phase 1
 
 Saved unpublished Studio version 52 with a 15-stage reserved lane, three rotating rings, eight shared bags, server-owned Strength, touch and desktop controls, and profile persistence. Preserved version 50 for rollback.

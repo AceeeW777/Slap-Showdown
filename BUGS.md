@@ -1,5 +1,9 @@
 # Issue register
 
+## SS-005 · Resolved in Studio version 54
+
+Walking onto the bridge previously reached Stage 7. Stage 1 now occupies the junction. Verified the sequence and wider boss reservations.
+
 Prior reports below have recorded fixes. Current build verification is pending.
 
 | ID | Reported behavior | Regression check | Status |

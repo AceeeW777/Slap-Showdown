@@ -21,7 +21,7 @@ Spawn facing a long, continuous challenge path. Reserve 15 numbered opponent pos
 
 Gain 1 Strength per second online. Each valid slap adds the bag multiplier in Strength. Both gains scale by (1 + rebirths) × glove multiplier × (1 + sum of equipped pet bonuses). Start at zero rebirths with neutral gear bonuses. Preserve fractional gains. Several players can share a bag. Each hit should move the bag away from contact, show the earned amount and spring back.
 
-The server accepts one slap per second per player across all bags within nine studs. Hold E or press and hold the training button. Passive gains continue during matches. Strength saves in batches every 30 seconds and on exit. Test holding or tapping on phone and desktop. Keep passive gain running while training. A first-time player training continuously earns 30 Strength in ten seconds. Measure time to first win before fixing stage targets.
+Stage 1 sits at the lobby edge. The bridge continues outward through Stage 15. Eight colored training circles form two columns near spawn. Stand inside an unlocked circle to train automatically on all devices. The server checks the grounded living character against the marked radius and allows one hit per second across all bags. Leaving, sitting, death and combat stop active gains. Passive Strength continues. Strength saves in batches every 30 seconds and on exit. A new player earns 30 Strength in ten seconds at Basic.
 
 ### Later progression
 

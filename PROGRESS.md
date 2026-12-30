@@ -1,5 +1,9 @@
 # Development handoff
 
+## 2026-12-30 · Academy corrections
+
+Unpublished version 54. [Spawn](ZoneSpawn.jpg) and [bridge](ZoneBridge.jpg) checked in solo Studio. Stage 1 sits at Z −182. All 15 positions checked at 21-stud spacing, bosses at 5, 10 and 15. Pads are 11 studs across with 14-stud center spacing. Isolated Basic gave +30 in 10 seconds without input. Exit and locked Iron each gave only +3 in 3 seconds. At one rebirth Iron gave +20 in 2 seconds, Basic +12 in 2 seconds and combat +4 in 2 seconds. Death gave only +2 in 2 seconds at zero rebirths. No training button. Normal datastore restored. Independent multiplayer was excluded.
+
 ## 2026-12-30 · Phase 1 academy
 
 Verified place 76374067063987 and universe 10796872547. Pre-edit Team Create version 50 is the full rollback point. ServerStorage.ArenaBeforeAcademy holds the original ten rings and island. Version 52 contains the unpublished [academy](Academy.jpg). The builder in assets/BuildAcademy.luau expects the pre-academy arena and creates ReplicatedStorage.Showdown.Train. Restore version 50 as a whole for the old layout and scripts.

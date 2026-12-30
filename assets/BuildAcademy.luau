@@ -29,12 +29,12 @@ local function floor(f,n,p,size,color)
     local a=part(f,n,p,size,color) a.CanCollide=true return a
 end
 floor(plaza,"Foundation",V(20,-2.1,-87),V(126,4,190),"263853")
-floor(lane,"Causeway",V(0,-2.12,-199),V(45,4,344),"172742")
+floor(lane,"Causeway",V(0,-2.12,-329),V(45,4,326),"172742")
 local spawn=Instance.new("SpawnLocation",plaza)
 spawn.Size=V(7,.2,6) spawn.Position=V(0,-.1,-26) spawn.Anchored=true spawn.Neutral=true spawn.Duration=0 spawn.Transparency=1
 for i=1,15 do
     local boss=i%5==0
-    local z=-35-i*21
+    local z=-182-(i-1)*21
     local f=folder(lane,string.format("Stage%02d",i))
     local w=boss and 39 or 23
     local color=boss and "FFC150" or "47E9FF"
@@ -60,7 +60,7 @@ local names={"Basic","Iron","Steel","Magma","Thunder","Plasma","Void","Celestial
 local colors={"37E3AC","91A6BF","47C7FF","FF563A","FFD943","FF51C9","8956FF","56FAFF"}
 for i,name in names do
     local f=folder(gym,name)
-    local x,z=i==1 and -9 or -27,-30-(i-1)*17
+    local x,z=-9-14*((i-1)%2),-30-14*math.floor((i-1)/2)
     local col=colors[i]
     local pad=floor(f,"Pad",V(x,.02,z),V(.24,11,11),col)
     pad.Shape=Enum.PartType.Cylinder pad.CFrame*=CFrame.Angles(0,0,math.pi/2)
@@ -92,6 +92,46 @@ for i=0,11 do
     end
 end
 old.Name="ArenaBeforeAcademy" old.Parent=game.ServerStorage
+
+local edge=-182
+for _,f in root.Training:GetChildren() do
+    local tier=f.Bag:GetAttribute("Tier")
+    local center=f.Pad.Position
+    local rim=f.Pad:Clone()
+    rim.Name="ZoneInset"
+    rim.Color=Color3.fromHex("203247")
+    rim.Size=V(.04,10.15,10.15)
+    rim.Position=center+V(0,.13,0)
+    rim.CanCollide=false rim.CanQuery=false rim.CanTouch=false rim.Parent=f
+    local l=f.Label.BillboardGui
+    l.MaxDistance=26
+    l.Size=UDim2.fromOffset(108,38)
+    l.TextLabel.TextSize=12
+    if tier==0 then l.TextLabel.Text="BASIC   ×2\nSTAND INSIDE" end
+end
+local function marker(name,pos,size,hex)
+    local p=Instance.new("Part")
+    p.Name=name p.Size=size p.Position=pos p.Anchored=true p.CanCollide=false p.CanTouch=false p.CanQuery=false
+    p.Color=Color3.fromHex(hex) p.Material=Enum.Material.Neon p.Parent=root.Plaza
+    return p
+end
+for _,side in {-1,1} do
+    marker("Approach",V(side*5,-.06,-105),V(.14,.05,131),"39BEEB")
+    for i=1,11 do
+        marker("LaneChevron",V(side*1.15,-.055,-36-i*11),V(.46,.05,3.3),"67E9FB").CFrame*=CFrame.Angles(0,side*.8,0)
+    end
+    marker("Gate",V(side*10,5,edge+9),V(.65,10,.65),"39BEEB")
+end
+local gate=marker("Entrance",V(0,10,edge+9),V(21,3,.7),"162B4A")
+gate.Material=Enum.Material.SmoothPlastic
+local gui=Instance.new("SurfaceGui",gate) gui.Face=Enum.NormalId.Back
+local title=Instance.new("TextLabel",gui) title.Size=UDim2.fromScale(1,1) title.BackgroundTransparency=1
+title.Text="STAGE  01    /    CHALLENGE PATH" title.Font=Enum.Font.GothamBlack title.TextScaled=true title.TextColor3=Color3.fromHex("7DFAFF")
+gui.SizingMode=Enum.SurfaceGuiSizingMode.FixedSize
+gui.CanvasSize=Vector2.new(1050,150)
+title.Text="STAGE 01  /  CHALLENGE PATH"
+title.TextScaled=false title.TextSize=55
+title.TextWrapped=false gui.LightInfluence=0
 root.Parent=workspace
 game.ChangeHistoryService:SetWaypoint("Phase 1 academy")
 return #root:GetDescendants()

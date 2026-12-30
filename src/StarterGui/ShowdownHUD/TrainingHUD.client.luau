@@ -1,11 +1,10 @@
 local p=game.Players.LocalPlayer
 local ui=script.Parent
 local remote=game.ReplicatedStorage.Showdown:WaitForChild("Train")
-local input=game:GetService("UserInputService")
 local run=game:GetService("RunService")
 local lobby=ui:WaitForChild("Lobby")
-local function label(name,y,w,h,button)
-    local a=Instance.new(button and "TextButton" or "TextLabel")
+local function label(name,y,w,h)
+    local a=Instance.new("TextLabel")
     a.Name=name a.Size=UDim2.fromOffset(w,h) a.AnchorPoint=Vector2.new(.5,0)
     a.Position=UDim2.new(.5,0,0,y)
     a.BackgroundColor3=Color3.fromHex("101C35")
@@ -15,29 +14,8 @@ local function label(name,y,w,h,button)
     return a
 end
 local hud=label("Strength",8,204,46)
-local action=label("TrainButton",0,200,50,true)
-action.AnchorPoint=Vector2.new(.5,1)
-action.BackgroundColor3=Color3.fromHex("1367D2") action.TextColor3=Color3.new(1,1,1)
 local popup=label("Gain",58,135,28)
-local near,held,untilTime,nextSend=nil,nil,0,0
-local function send()
-    if near and action.Visible and os.clock()>=nextSend then
-        nextSend=os.clock()+.2
-        remote:FireServer(near)
-    end
-end
-local function stop()
-    if held then remote:FireServer(nil) end
-    held=nil nextSend=0
-end
-action.InputBegan:Connect(function(i)
-    if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then held=i send() end
-end)
-input.InputBegan:Connect(function(i,used)
-    if not used and i.KeyCode==Enum.KeyCode.E and near then held=i send() end
-end)
-input.InputEnded:Connect(function(i) if i==held then stop() end end)
-input.WindowFocusReleased:Connect(stop)
+local untilTime=0
 local animations={}
 remote.OnClientEvent:Connect(function(bag,who,amount,dir)
     if not bag or not bag.Parent then return end
@@ -67,24 +45,19 @@ while task.wait(.08) do
     hud.Visible=shown popup.Visible=shown and os.clock()<untilTime
     local reb=p:GetAttribute("Rebirths") or 0
     local strength=p:GetAttribute("Strength")
-    hud.Text=p:GetAttribute("SaveError") and "SAVE UNAVAILABLE" or strength and ("STRENGTH   "..strength.."\n+"..(1+reb).." / SEC") or "LOADING STRENGTH"
+    local rate=1+reb
+    local status="+"..rate.." / SEC"
+    local name=p:GetAttribute("TrainingZone")
     local gym=workspace.ShowdownArena:FindFirstChild("Training")
-    local best,dist=nil,8.75
-    if shown and gym and strength then
-        for _,f in gym:GetChildren() do
-            local b=f:FindFirstChild("Bag")
-            if b then
-                local d=(root.Position-b.Position).Magnitude
-                if d<dist then best=b dist=d end
-            end
+    local bag=name and gym and gym:FindFirstChild(name)
+    local body=bag and bag:FindFirstChild("Bag")
+    if body then
+        local tier=body:GetAttribute("Tier")
+        if tier>reb then
+            status="LOCKED  •  "..tier.." REBIRTH"..(tier==1 and "" or "S")
+        else
+            status=string.upper(name).."  •  +"..rate*(1+2^(tier+1)).." / SEC"
         end
     end
-    if near~=best then stop() end
-    near=best action.Visible=near~=nil
-    if near then
-        local tier=near:GetAttribute("Tier")
-        action.Position=UDim2.fromOffset(ui.AbsoluteSize.X/2,lobby.AbsolutePosition.Y-8)
-        action.Text=reb<tier and ("LOCKED  •  "..tier.." REBIRTHS") or ((input.TouchEnabled and "TAP / HOLD" or "HOLD E  /  CLICK").."  +"..2^(tier+1)*(1+reb))
-        if held and reb>=tier then send() end
-    end
+    hud.Text=p:GetAttribute("SaveError") and "SAVE UNAVAILABLE" or strength and ("STRENGTH   "..strength.."\n"..status) or "LOADING STRENGTH"
 end

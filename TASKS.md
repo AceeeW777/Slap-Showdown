@@ -2,6 +2,11 @@
 
 ## Simulator roadmap
 
+### Phase 1 corrections
+
+- [x] Align Stage 1 with the junction and verify all stage positions and boss widths.
+- [x] Cluster eight bags and replace training input with server zones. Test automatic gains, exits, gates, switching, combat and death.
+
 Producer approved all seven phases on 2026-12-30. Codex starts with [Phase 1](GAME_DESIGN.md#phase-1-training-academy). Publishing requires separate approval.
 
 1. Build the academy, three rings, eight bags and Strength system.
