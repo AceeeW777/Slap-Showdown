@@ -39,4 +39,7 @@ Approved by the Executive Producer on 2026-12-30. Codex can start the [3D mitten
 ### Peppermint verification notes
 
 - [x] Local geometry, both weld targets, missing template fallback, desktop mouse rotation and Equip.
-- [ ] Replace local union with approved import and verify stripe contrast, motion, mobile controls and all outstanding checks above.
+- [x] Replace local union with approved import and verify stripe contrast.
+- [ ] Check final orientation in motion, mobile controls and remaining checks above.
+
+- [x] Prepare original Peppermint GLB for import.
