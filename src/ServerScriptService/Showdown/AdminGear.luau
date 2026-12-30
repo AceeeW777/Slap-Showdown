@@ -160,7 +160,13 @@ shared.Equip.OnServerEvent:Connect(function(p,key)
         glove(p)
         return
     end
-    if key=="ClaimMitten" then p:SetAttribute("Owns_Mitten",true) return end
+    if key=="ClaimMitten" then
+        if p:GetAttribute("Owns_Mitten") or os.clock()<(cooldown[p] or 0) then return end
+        cooldown[p]=os.clock()+2
+        local ok,msg=require(script.Parent.Economy).grant(p,{Mitten=true})
+        if not ok then shared.CashEvent:FireClient(p,"Error",msg) end
+        return
+    end
     if key=="Mitten" and p:GetAttribute("Owns_Mitten") then
         if os.clock()<(cooldown[p] or 0) then return end
         cooldown[p]=os.clock()+.2

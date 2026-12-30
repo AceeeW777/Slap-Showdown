@@ -21,3 +21,8 @@
 - [x] Copy the existing local place and verify embedded scripts.
 - [x] Verify the fresh Studio export and its local copy.
 - [ ] Reopen a duplicate for a restore test in a separate Studio session.
+
+## Phase 2
+
+- [x] Verify isolated Studio cash and ownership across restarts and simulate concurrent rings.
+- [ ] Verify independent clients, reward notifications and rejoin with a second account. Investigate SS-004.

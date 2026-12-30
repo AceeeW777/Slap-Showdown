@@ -100,6 +100,8 @@ local function play(m)
         end
         if m.hp[other]==0 then
             m.finished=true
+            if m.participated and m.participated[m.a] then Economy.reward(m.a,attacker==1,not m.b) end
+            if m.b and m.participated and m.participated[m.b] then Economy.reward(m.b,attacker==2,false) end
             if Gear.has(actor,"CosmicSnap") and Gear.has(actor,"Nova") then
                 m.dusted=m.rigs[other].model
                 announce(m,"CosmicSnap",attacker)
@@ -120,10 +122,6 @@ local function play(m)
     if m.left then attacker=m.left==m.a and 2 or 1 end
     local won=m.names[attacker].." WINS!"
     display(m,won)
-    if not m.left then
-        if m.participated and m.participated[m.a] then Economy.reward(m.a,attacker==1,not m.b) end
-        if m.b and m.participated and m.participated[m.b] then Economy.reward(m.b,attacker==2,false) end
-    end
     announce(m,"Finish",attacker,m.left~=nil)
     task.wait(3.7)
 end
@@ -162,7 +160,7 @@ local function check(index)
         local h=ch and ch:FindFirstChildOfClass("Humanoid")
         local root=ch and ch:FindFirstChild("HumanoidRootPart")
         if playing[p] then
-            if not h or h.Health<=0 or not root or (not root.Anchored and not playing[p].finished) then playing[p].left=p end
+            if not playing[p].finished and (not h or h.Health<=0 or not root or not root.Anchored) then playing[p].left=p end
         elseif root and h and h.Health>0 and not h.Sit and h.FloorMaterial~=Enum.Material.Air then
             local v=ring:GetAttribute("RingFrame"):PointToObjectSpace(root.Position)
             if math.abs(v.Z-14)<=3.5 and math.abs(math.abs(v.X)-10)<=3.5 and v.Y>0 and v.Y<9 then
@@ -216,5 +214,5 @@ end)
 Players.PlayerRemoving:Connect(function(p)
     local match=playing[p]
     requests[p]=nil
-    if match and (match.a==p or match.b==p) then match.left=p end
+    if match and not match.finished and (match.a==p or match.b==p) then match.left=p end
 end)

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Phase 2
+
+Separated Studio saves from live profiles, persisted free mitten claims and moved rewards to knockout so departures during finishers cannot cancel earned payouts. Tested in Studio only.
+
 ### 2026-12-30 · Local backup verification
 
 Verified the 12:38 export against the local copy and checked its embedded script sources and ring names.

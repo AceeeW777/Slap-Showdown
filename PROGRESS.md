@@ -18,8 +18,12 @@ OwnerChat and OwnerCommands both check the sender’s user ID. Commands are /giv
 
 Prior session notes describe an isolated Studio rejoin test retaining 368 cash and 13 unlocks. The normal store was recorded as SlapCollection_v1. Temporary sessions cannot establish permanent saves. Cross-account persistence remains unverified.
 
-The current Economy script skips the persistent store in Studio. Next, use an isolated environment for rejoin checks and complete the [test plan](TASKS.md). See [design](GAME_DESIGN.md), [issue history](BUGS.md) and [milestones](CHANGELOG.md).
+Studio uses a separate persistent store. Next, use an isolated environment for rejoin checks and complete the [test plan](TASKS.md). See [design](GAME_DESIGN.md), [issue history](BUGS.md) and [milestones](CHANGELOG.md).
 
 ## 2026-12-30 · Phase 1 backup
 
 All 13 source files matched Studio editor text at place version 33. The fresh 12:38 export and Slap-Showdown-2026-12-30-1238.rbxl have identical SHA-256 hashes (f2a02395f8673283277fbb1a9c10281ab3e8e09af83210c1ec2bac1a805e9209). The file decoded through its end marker and contains the arena name, ten ring names and all 13 matching scripts. Studio reopening remains untested. Restore by opening a copy in Studio and comparing scripts by Explorer path before making changes. External assets and live player data remain separate.
+
+## 2026-12-30 · Phase 2
+
+An isolated Studio profile restored 373 cash and five unlocks across a server restart. Two simulated rings exercised pad matching, input rejection, knockout, disconnect and reuse of capacity. Confirmed saved payouts of 150 and 60, with no forfeit payout. Mock players could not receive real reward notifications. Final solo startup loaded a separate empty Studio profile without console errors. Test module removed. The phase 1 place backup predates these edits.

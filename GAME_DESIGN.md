@@ -33,3 +33,7 @@ Rewards are 150 cash for a PvP win and 60 for a loss, or 75 and 30 in practice. 
 | Voltage | 200 | Asphalt 40%, Nitro 35%, Plasma 20%, Solar Flare 5% |
 
 A scrolling reel reveals the glove. Duplicates refund half the crate price.
+
+## Persistence
+
+Cash and item ownership, including the free Peppermint claim, persist across sessions. Studio uses SlapCollection_Studio_v1 and requires API access. Live servers retain SlapCollection_v1. Equipment selection is session-specific. Participating players earn rewards at knockout before the finisher plays.

@@ -4,24 +4,26 @@ local crates=require(shared.Crates)
 local remote=shared.CashEvent
 local studio=game:GetService("RunService"):IsStudio()
 local db
-if not studio then db=game:GetService("DataStoreService"):GetDataStore("SlapCollection_v1") end
+db=game:GetService("DataStoreService"):GetDataStore(studio and "SlapCollection_Studio_v1" or "SlapCollection_v1")
 local rng=Random.new()
 local profiles,busy,last={},{},{}
 local Economy={}
 local function empty() return {cash=0,owned={},processed={}} end
 local function sync(p,d)
     if not p.Parent then return end
+    p:SetAttribute("SaveError",nil)
     profiles[p]=d
     p:SetAttribute("Cash",d.cash)
     for key in d.owned do p:SetAttribute("Owns_"..key,true) end
 end
 local function loadPlayer(p)
-    if studio then sync(p,empty()) return end
+    busy[p]=true
     for i=1,3 do
         local ok,d=pcall(function() return db:GetAsync("user_"..p.UserId) end)
-        if ok then sync(p,d or empty()) return end
+        if ok then sync(p,d or empty()) busy[p]=nil return end
         task.wait(i)
     end
+    busy[p]=nil
     if p.Parent then p:SetAttribute("SaveError",true) end
 end
 Players.PlayerAdded:Connect(loadPlayer)
@@ -38,7 +40,7 @@ local function commit(p,change)
         if #d.processed>32 then table.remove(d.processed,1) end
         return d
     end
-    if studio then return apply(profiles[p] or empty()) end
+
     for i=1,3 do
         local ok,data=pcall(function() return db:UpdateAsync("user_"..p.UserId,apply) end)
         if ok then return data end

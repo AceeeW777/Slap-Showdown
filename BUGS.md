@@ -10,3 +10,9 @@ Prior reports below have recorded fixes. Current build verification is pending.
 First-attacker advantage is a balance question tracked in [TASKS.md](TASKS.md). Save reliability across accounts is an open test, with no confirmed failure recorded here.
 
 For new reports include build, device, role, steps, expected and observed behavior, impact, fix and retest outcome. Omit private player information.
+
+## Phase 2 findings
+
+SS-003 · Studio previously reset cash on every join and the free mitten was session-only. Fixed by isolated persistent storage and a server grant. Verified across restarts.
+
+SS-004 · Open. After one scripted Frost purchase the first restart showed another 100 cash spent and a second glove. Four saved operations were present. The trigger for the additional purchase is unknown. Repeat with controlled client input and record purchase requests. Later restarts preserved the expected balances.

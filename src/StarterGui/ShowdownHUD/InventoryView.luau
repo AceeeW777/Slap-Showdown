@@ -301,7 +301,7 @@ return function(gui,owner,shared)
             if not crate then
                 local got=owner:GetAttribute("Owns_Mitten")
                 label(panel,"Gift","Winter collection",x0,y0+28,bw,40,22,mint,true,true)
-                label(panel,"Note","Free for this session. Reclaim when you rejoin.",x0+12,y0+80,bw-24,54,15,muted,false,true)
+                label(panel,"Note","Free to claim. Yours to keep.",x0+12,y0+80,bw-24,54,15,muted,false,true)
                 btn("Collect",got and "View inventory" or "Claim free",x0,y0+152,bw,48,blue,function()
                     if got then shopping=false selected=1 page=1 draw() else shared.Equip:FireServer("ClaimMitten") end
                 end)
@@ -384,7 +384,7 @@ return function(gui,owner,shared)
             action.Activated:Connect(function() if shopping and on then shopping=false selected=1 draw() else shared.Equip:FireServer(shopping and "ClaimMitten" or item[1]) end end)
         end
         if #list==1 and selected~=2 and not list[1][6] then
-            label(panel,"Hint",shopping and "Free for this session. Reclaim when you rejoin." or list[1]==mitten and "Winter collection" or selected==1 and "Cosmic Snap also equips this glove." or "Equip to preview the sound.",22,145+rh,w-44,36,14,muted,false,true)
+            label(panel,"Hint",shopping and "Free to claim. Yours to keep." or list[1]==mitten and "Winter collection" or selected==1 and "Cosmic Snap also equips this glove." or "Equip to preview the sound.",22,145+rh,w-44,36,14,muted,false,true)
         end
     end
     remote.OnClientEvent:Connect(function(kind,value,refund)
