@@ -27,9 +27,9 @@
 - [x] Verify isolated Studio cash and ownership across restarts and simulate concurrent rings.
 - [ ] Verify independent clients, reward notifications and rejoin with a second account. Investigate SS-004.
 
-## Glove prototype · proposed for producer approval
+## Peppermint prototype
 
-Follow the [visual design](GAME_DESIGN.md#proposed-glove-prototype). After scope approval, Codex owns implementation and verification.
+Approved by the Executive Producer on 2026-12-30. Codex can start the [3D mitten, inventory preview and slap effects](GAME_DESIGN.md#peppermint-prototype) in Studio. Publishing requires separate approval.
 
 - [ ] Import one original Peppermint mesh. Check scale, pivot, palm direction and wrist fit on both fighters during idle, swing and recovery. Preserve the existing hand attachment and animation references. Test a missing mesh with the current glove as fallback.
 - [ ] In InventoryView, use a ViewportFrame with its own camera. Verify mouse and touch rotation, scrolling, tab switching, equip and respawn. Check a small phone layout for clipping and accidental taps. Confirm the preview matches the equipped glove and the shop still shows prices and ownership. Test a single purchase with isolated data and trace requests for [SS-004](BUGS.md#phase-2-findings).

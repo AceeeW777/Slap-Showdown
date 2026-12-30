@@ -2,7 +2,9 @@
 
 ## 2026-12-30 · Glove design handoff
 
-Studio Edit inspection found a basic glove part in Fighters, layered 2D art in InventoryView and existing trails and particles in Controller. The [prototype checklist](TASKS.md#glove-prototype--proposed-for-producer-approval) covers wrist alignment, touch controls and impact readability. Next step is producer review of the single-mitten scope. Visual fit and performance remain untested.
+The Executive Producer approved the [Peppermint prototype](TASKS.md#peppermint-prototype). Codex can begin by checking the mesh fit on both fighters, then implement the inventory preview and slap effects. Visual fit and performance remain untested.
+
+Studio Edit inspection found a basic glove part in Fighters, layered 2D art in InventoryView and existing trails and particles in Controller.
 
 ## 2026-12-30 · Documentation baseline
 

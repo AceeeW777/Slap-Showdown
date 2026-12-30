@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Peppermint approval
+
+The Executive Producer approved Studio implementation and testing of the Peppermint mesh, inventory preview and slap effects. Documentation only.
+
 ### 2026-12-30 · Design handoff
 
 Documented a proposed 3D glove, inventory preview and slap effects prototype for Codex. Documentation only.

@@ -23,7 +23,9 @@ Show both health bars, turn, countdown, timing and damage. Use exaggerated slap 
 
 Inventory sections are Glove, Finisher and Sound Effect. Special items include Cosmic Gauntlet, Cosmic Snap, Board Breaker and FAAHH. Keep administrative grants separate from crate drops.
 
-## Proposed glove prototype
+## Peppermint prototype
+
+The Executive Producer approved this single-glove prototype on 2026-12-30. Codex can begin implementation and testing in Studio.
 
 Start with Peppermint, the free mitten, so testers can try the full flow without buying a crate. Keep the oversized silhouette readable across the ring. Give the mitten a curved finger pocket, separate thumb, padded palm and stitched cuff. Use broad candy stripes and subtle fabric texture. Check the shape from both fighters’ cameras.
 
