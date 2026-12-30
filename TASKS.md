@@ -14,3 +14,9 @@
 - [ ] Codex · Verify crate cost, duplicate refund and rejoin balance. Confirm forfeits award nothing.
 - [ ] ChatGPT · Review first-attacker win rates separately for PvP and practice. Recommend whether to adjust opening defense.
 - [ ] Executive Producer · Review results and decide when to invite more testers. Publishing requires separate approval.
+
+## Phase 1 backups
+
+- [x] Export and compare all 13 scripts with Studio.
+- [x] Copy the existing local place and verify embedded scripts.
+- [ ] Confirm a fresh Studio export and reopen a duplicate for a restore test.

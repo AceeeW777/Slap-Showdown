@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Documentation baseline
 
-The local workspace targets AceeeW777/Slap-Showdown. Read-only Studio MCP inspection confirmed the place, ten rings under Workspace.ShowdownArena.Rings, Christmas scenery and the modules below. No playtest or publication check was performed. No source export is included.
+The local workspace targets AceeeW777/Slap-Showdown. Read-only Studio MCP inspection confirmed the place, ten rings under Workspace.ShowdownArena.Rings, Christmas scenery and the modules below. No playtest or publication check was performed. The src directory mirrors the Studio hierarchy. Files ending in .server.luau are Scripts, .client.luau are LocalScripts, and plain .luau are ModuleScripts. This is a manual snapshot.
 
 Verified Studio title is Slap'em Up, place ID 76374067063987, universe 10796872547. Recheck both IDs before edits.
 
@@ -19,3 +19,7 @@ OwnerChat and OwnerCommands both check the sender’s user ID. Commands are /giv
 Prior session notes describe an isolated Studio rejoin test retaining 368 cash and 13 unlocks. The normal store was recorded as SlapCollection_v1. Temporary sessions cannot establish permanent saves. Cross-account persistence remains unverified.
 
 The current Economy script skips the persistent store in Studio. Next, use an isolated environment for rejoin checks and complete the [test plan](TASKS.md). See [design](GAME_DESIGN.md), [issue history](BUGS.md) and [milestones](CHANGELOG.md).
+
+## 2026-12-30 · Phase 1 backup
+
+All 13 source files matched Studio editor text at place version 33. A local copy of the 01:48 save contained ShowdownArena and all 13 matching scripts. Later non-script edits remain unverified. Restore by opening a copy in Studio and comparing scripts by Explorer path before making changes. External assets and live player data remain separate.

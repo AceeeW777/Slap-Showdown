@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Phase 1
+
+Added 13 Luau files and excluded local place backups from Git. Verified the local snapshot against editor source. No gameplay changes.
+
 ### 2026-12-30 · Studio verification
 
 Checked arena structure, timing, economy and owner permissions against the open place. Documented the Studio save limitation and integrated the existing README.
