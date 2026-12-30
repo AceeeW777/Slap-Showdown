@@ -5,6 +5,7 @@ local shared=game.ReplicatedStorage.Showdown
 local input,feed=shared.Action,shared.Update
 local Rules=require(shared.Timing)
 local Fighters=require(script.Parent.Fighters)
+local Stages=require(script.Parent.Stages)
 local rings=workspace.ShowdownArena.Rings
 local ringCount=#rings:GetChildren()
 local playing,busy={},{}
@@ -54,6 +55,10 @@ local function play(m)
     Gear.corner(m.a,false) Gear.corner(m.b,true)
     m.hp={100,100}
     m.names={m.a.DisplayName,m.b and m.b.DisplayName or "Coach Bonk"}
+    if m.stage then
+        m.names[2]=m.stage.name
+        Stages.style(m.rigs[2].model,m.stage)
+    end
     local attacker=rng:NextInteger(1,2)
     display(m,"GET READY")
     send(m.a,"Start",m.names,1,origin,m.index)
@@ -87,6 +92,7 @@ local function play(m)
         m.turn=nil
         if m.left then break end
         local result,damage=Rules.score(turn.x,yellowStart,greenStart)
+        if m.stage then damage=Stages.damage(m.ratio,attacker,damage) end
         local grade,saved=Rules.block(turn.guard,dy,dg,width,damage)
         damage-=saved
         send(actor,"Stop",turn.x)
@@ -105,8 +111,14 @@ local function play(m)
             shared.SlapSound:FireAllClients(soundKey,m.ring:GetAttribute("RingFrame").Position,m.a,m.b)
         end
         if m.hp[other]==0 then
+            if m.left then break end
             m.finished=true
-            if m.participated and m.participated[m.a] then Economy.reward(m.a,attacker==1,not m.b) end
+            if m.stage then
+                if attacker==1 and m.participated and m.participated[m.a] then
+                    local savedWin=Economy.stageWin(m.a,m.stage,m.receipt)
+                    send(m.a,"StageNotice",savedWin and ("+"..m.stage.wins.." WINS") or "CHECK SAVE")
+                end
+            elseif m.participated and m.participated[m.a] then Economy.reward(m.a,attacker==1,not m.b) end
             if m.b and m.participated and m.participated[m.b] then Economy.reward(m.b,attacker==2,false) end
             if Gear.has(actor,"CosmicSnap") and Gear.has(actor,"Nova") then
                 m.dusted=m.rigs[other].model
@@ -132,8 +144,12 @@ local function play(m)
     task.wait(3.7)
 end
 
-local function launch(index,a,b)
-    local m={a=a,b=b}
+local function launch(index,a,b,stage)
+    local m={a=a,b=b,stage=stage}
+    if stage then
+        m.ratio=a:GetAttribute("Strength")/stage.target
+        m.receipt=game.HttpService:GenerateGUID(false)
+    end
     m.index=index
     m.ring=rings["Ring"..index]
     nextRing=index%ringCount+1
@@ -151,7 +167,7 @@ local function launch(index,a,b)
         if m.dusted then shared.SnapFX:FireAllClients(nil,m.dusted) end
         m.ring.Fighters:ClearAllChildren()
         display(nil,"OPEN  •  CHALLENGERS WELCOME",m.ring)
-        station(m.a,-3,false)
+        station(m.a,-3,false,m.stage and Vector3.new(3,0,m.stage.position.Z+32))
         station(m.b,3,false)
         announce(m,"Lobby")
         a:SetAttribute("InMatch",false)
@@ -162,6 +178,22 @@ local function launch(index,a,b)
         reserved[index]=nil
     end)
 end
+local function challenge(p,s)
+    local now=clock()
+    if playing[p] or (requests[p] and now-requests[p]<.5) then return end
+    requests[p]=now
+    local ch=p.Character
+    local root=ch and ch:FindFirstChild("HumanoidRootPart")
+    local hum=ch and ch:FindFirstChildOfClass("Humanoid")
+    if not root or root.Anchored or not hum or hum.Health<=0 or (root.Position-s.position).Magnitude>11 then return end
+    local cleared=p:GetAttribute("Cleared")
+    if not cleared then return send(p,"StageNotice","WAIT FOR SAVE") end
+    if s.id>cleared+1 then return send(p,"StageNotice","CLEAR STAGE "..(cleared+1).." FIRST") end
+    local index=available()
+    if index then launch(index,p,nil,s) else send(p,"Full") end
+end
+Stages.mount(challenge)
+
 local function check(index)
     local ring=rings["Ring"..index]
     local pair={}

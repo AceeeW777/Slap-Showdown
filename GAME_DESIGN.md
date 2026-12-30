@@ -25,6 +25,30 @@ Stage 1 sits at the lobby edge. The bridge continues outward through Stage 15. E
 
 ### Later progression
 
+#### Phase 2 bridge challenges
+
+Use the Challenge prompt to enter an available ring. A first clear unlocks the next opponent. Each replay KO pays the listed Wins again. Stage fights grant no cash. Strength at entry divided by the recommendation gives ratio r. Multiply incoming base damage by clamp(1.6 − 0.6r, 0.55, 1.6) and outgoing by clamp(0.4 + 0.6r, 0.4, 2), round, then apply timed defense. PvP and Coach Bonk retain their own rules.
+
+| Stage | Opponent | Recommended Strength | Wins |
+| ---: | --- | ---: | ---: |
+| 1 | Toast Toby | 25 | 1 |
+| 2 | Mint Mira | 60 | 2 |
+| 3 | Zip Zane | 110 | 3 |
+| 4 | Berry Bea | 180 | 4 |
+| 5 | Baron Brass (boss) | 300 | 8 |
+| 6 | Ice Ivy | 450 | 10 |
+| 7 | Lime Lou | 650 | 12 |
+| 8 | Flare Finn | 900 | 15 |
+| 9 | Violet Vee | 1200 | 18 |
+| 10 | Duke Dynamo (boss) | 1600 | 30 |
+| 11 | Jet Jade | 2100 | 35 |
+| 12 | Ruby Rush | 2700 | 40 |
+| 13 | Solar Sid | 3400 | 50 |
+| 14 | Echo Ember | 4200 | 60 |
+| 15 | Queen Quake (boss) | 5200 | 100 |
+
+#### Future phases
+
 Defeat 15 increasingly powerful NPCs for Wins, with bosses every fifth stage. Show recommended Strength and allow early challenges. Keep timed attack and defense. Rebirth resets Strength and stage progress while preserving Wins, unlocked gear and pets. Rebirth bonuses increase linearly forever.
 
 Spend Wins on original superpowered gloves with matching finishers, starting with a physical power glove that launches the defeated opponent across the map. Keep the launch cosmetic and contained to the match. Equip up to three pets from eggs purchased with Wins. Preserve existing inventories and cash separately. Prices, stage curves, rebirth costs and premium offers need balance testing.

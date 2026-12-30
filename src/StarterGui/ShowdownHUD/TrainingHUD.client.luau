@@ -13,8 +13,8 @@ local function label(name,y,w,h)
     Instance.new("UICorner",a).CornerRadius=UDim.new(0,12)
     return a
 end
-local hud=label("Strength",8,204,46)
-local popup=label("Gain",58,135,28)
+local hud=label("Strength",8,224,66)
+local popup=label("Gain",78,135,28)
 local untilTime=0
 local animations={}
 remote.OnClientEvent:Connect(function(bag,who,amount,dir)
@@ -39,9 +39,27 @@ run.RenderStepped:Connect(function()
         if t>=.7 then animations[bag]=nil end
     end
 end)
+local info=label("ChallengeInfo",80,230,48)
+info.TextColor3=Color3.fromHex("FFD445")
+local notice
+game.ReplicatedStorage.Showdown.Update.OnClientEvent:Connect(function(event,value)
+    if event=="StageNotice" then notice={value,os.clock()+8} end
+end)
 while task.wait(.08) do
     local root=p.Character and p.Character:FindFirstChild("HumanoidRootPart")
     local shown=lobby.Visible and not p:GetAttribute("InMatch") and root~=nil
+    info.Visible=false
+    local lane=workspace.ShowdownArena:FindFirstChild("ChallengePath")
+    if shown and lane then
+        for _,folder in lane:GetChildren() do
+            local pad=folder:FindFirstChild("ReservedOpponent")
+            if pad and (root.Position-pad.Position).Magnitude<10 and pad:GetAttribute("ChallengeInfo") then
+                info.Text=pad:GetAttribute("ChallengeInfo")
+                info.Visible=true
+                break
+            end
+        end
+    end
     hud.Visible=shown popup.Visible=shown and os.clock()<untilTime
     local reb=p:GetAttribute("Rebirths") or 0
     local strength=p:GetAttribute("Strength")
@@ -59,5 +77,5 @@ while task.wait(.08) do
             status=string.upper(name).."  •  +"..rate*(1+2^(tier+1)).." / SEC"
         end
     end
-    hud.Text=p:GetAttribute("SaveError") and "SAVE UNAVAILABLE" or strength and ("STRENGTH   "..strength.."\n"..status) or "LOADING STRENGTH"
+    hud.Text=p:GetAttribute("SaveError") and "SAVE UNAVAILABLE" or strength and ("STRENGTH   "..strength.."\n"..status.."\n"..(notice and notice[2]>os.clock() and notice[1] or ((p:GetAttribute("Wins") or 0).." WINS   •   "..((p:GetAttribute("Cleared") or 0)>=15 and "ALL CLEAR" or "NEXT STAGE "..((p:GetAttribute("Cleared") or 0)+1))))) or "LOADING STRENGTH"
 end

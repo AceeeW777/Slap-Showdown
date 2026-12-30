@@ -1,5 +1,13 @@
 # Development handoff
 
+## 2026-12-30 · Phase 2 bridge
+
+Verified place 76374067063987 and universe 10796872547. Team Create 55 contains ServerStorage.BeforeStageChallenges for rollback. Use 58 for the unpublished build. Avoid intermediate QA versions. All four changed scripts matched Edit source. Temporary test controls were removed and the regular Studio datastore restored.
+
+Solo isolated tests included a [full-health Stage 1](StageFight.jpg) with scripted timing inputs, followed by accelerated 1 HP opponents for stages 2–15. First clears yielded 388 Wins. Stage 15 replay reached 488. Forfeit and an actual timed-out loss after rejoining left 488 Wins, 15 clears and zero cash. Returned to Z −470 with InMatch false. E launched the final boss below recommended Strength. Distance and skip attempts did not start combat. A transaction fixture exercised duplicate application, legacy cash and inventory, invalid progression and failed writes. [Initial sign obstruction](StageLane.jpg) led to the [nearby HUD](StageBoss.jpg).
+
+Next check normal-health pacing throughout, mobile prompts, effects and ring contention. Multiplayer excluded. No publication.
+
 ## 2026-12-30 · Academy corrections
 
 Unpublished version 54. [Spawn](ZoneSpawn.jpg) and [bridge](ZoneBridge.jpg) checked in solo Studio. Stage 1 sits at Z −182. All 15 positions checked at 21-stud spacing, bosses at 5, 10 and 15. Pads are 11 studs across with 14-stud center spacing. Isolated Basic gave +30 in 10 seconds without input. Exit and locked Iron each gave only +3 in 3 seconds. At one rebirth Iron gave +20 in 2 seconds, Basic +12 in 2 seconds and combat +4 in 2 seconds. Death gave only +2 in 2 seconds at zero rebirths. No training button. Normal datastore restored. Independent multiplayer was excluded.

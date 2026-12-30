@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Phase 2 bridge challenges
+
+Added 15 opponents, three crowned bosses, stage-only Strength scaling, optional challenges and bridge return in unpublished Studio. Added Wins and stage progress to the existing profile and lobby HUD.
+
 ### 2026-12-30 · Automatic training
 
 Moved Stage 1 to the bridge entrance and clustered eight bags by spawn. Replaced click and hold controls with automatic marked zones. Studio version 54 only.

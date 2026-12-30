@@ -2,6 +2,12 @@
 
 ## Simulator roadmap
 
+### Phase 2 bridge
+
+- [x] Add 15 voluntary challenges, crowned bosses, server combat scaling, sequential clears and replay Wins.
+- [x] Check isolated rejoin, reward totals, forfeit, invalid requests and transaction retries.
+- [ ] Check normal-health balance across all opponents, touch prompts, 3D effects on devices and concurrent ring contention when authorized.
+
 ### Phase 1 corrections
 
 - [x] Align Stage 1 with the junction and verify all stage positions and boss widths.

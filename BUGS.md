@@ -1,5 +1,9 @@
 # Issue register
 
+## SS-006 · Stage details obscured, mitigated
+
+Approach Stage 15 from spawn with the camera close behind the avatar. The boss or screen edge could hide world signage. A nearby HUD panel now repeats the stage information. Verified [Queen Quake](StageBoss.jpg) in solo Studio. Touch layout remains unchecked.
+
 ## SS-005 · Resolved in Studio version 54
 
 Walking onto the bridge previously reached Stage 7. Stage 1 now occupies the junction. Verified the sequence and wider boss reservations.

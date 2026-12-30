@@ -21,6 +21,8 @@ local function sync(p,d)
         p:SetAttribute("Strength",d.strength)
         p:SetAttribute("Rebirths",d.rebirths)
     end
+    p:SetAttribute("Wins",d.wins or 0)
+    p:SetAttribute("Cleared",d.cleared or 0)
     profiles[p]=d
     p:SetAttribute("Cash",d.cash)
     for key in d.owned do p:SetAttribute("Owns_"..key,true) end
@@ -66,6 +68,18 @@ local function transact(p,change)
     if p.Parent then remote:FireClient(p,"Error","Save unavailable. Check balance.") end
     return false
 end
+function Economy.stageWin(p,s,receipt)
+    if not profiles[p] then return false end
+    local ok=transact(p,function(d)
+        local cleared=d.cleared or 0
+        if s.id>cleared+1 or d.stageReceipt==receipt then return end
+        d.stageReceipt=receipt
+        d.wins=(d.wins or 0)+s.wins
+        d.cleared=math.max(cleared,s.id)
+    end)
+    return ok and profiles[p] and profiles[p].stageReceipt==receipt
+end
+
 function Economy.reward(p,won,practice)
     if not p or not p.Parent then return end
     local amount=practice and (won and 75 or 30) or (won and 150 or 60)
