@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Full glove redesign
+
+Recorded producer approval and art direction for all nine remaining gloves, starting with Aurora and Solar Flare. Documentation only.
+
 ### 2026-12-30 · Glove design standard
 
 Adopted Peppermint as the visual reference and specified unique hit effects for Legendary and higher tiers. Documentation only.

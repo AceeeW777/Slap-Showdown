@@ -1,5 +1,14 @@
 # Slap Showdown backlog
 
+## Full glove redesign
+
+Producer approved the full roster on 2026-12-30. Codex owns Studio implementation and testing in the order below. Apply the [art directions](GAME_DESIGN.md#existing-glove-redesign) and [verification checklist](#glove-design-standard) to each batch. Publishing requires separate approval.
+
+- [ ] First build Aurora and Solar Flare as complete 3D gloves with matching inventory previews and signature impacts. Capture both beside Peppermint at match distance.
+- [ ] Next build Glacier and Plasma, then Evergreen and Nitro, then Polar Ice and Asphalt.
+- [ ] Redesign Cosmic Gauntlet and verify its existing grant requirements and Cosmic Snap interaction.
+- [ ] Check Peppermint’s final orientation and the default practice glove fit. Verify existing owners can equip every redesigned item using its original ID. Record asset IDs, screenshots and test results per glove in [PROGRESS.md](PROGRESS.md).
+
 ## Glove design standard
 
 - [ ] Codex · For each new or redesigned glove, compare it with Peppermint in the preview and on both hands during idle, swing and recovery. Check mobile readability, clipping and fallback behavior against the [design standard](GAME_DESIGN.md#glove-design-standard).

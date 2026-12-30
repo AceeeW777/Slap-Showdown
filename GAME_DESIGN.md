@@ -46,6 +46,22 @@ Every Legendary or higher glove gets a unique impact animation recognizable by s
 
 Replace the shared spark burst for that hit. Keep attack grade and defense readable through burst intensity. Misses produce no impact. Preserve equipped sounds, timing, damage and rewards. Keep the effect local to the strike and clear of the HUD.
 
+## Existing glove redesign
+
+The producer approved the full roster. Use Peppermint as the finished reference and verify its fit alongside the redesigns. The following art directions are starting points for original 3D models.
+
+| Glove | Shape and material |
+| --- | --- |
+| Aurora | Sweep raised mint ribbons diagonally over violet satin padding. Carry the curve into a scalloped cuff and echo it in the ribbon impact. |
+| Solar Flare | Fan gold panels around a recessed sun on orange leather. Repeat the radial shape in the cuff stitching and impact ring. |
+| Glacier | Layer angular blue ice plates over a flexible cyan palm. |
+| Plasma | Set curved pink light channels between rounded magenta pads. |
+| Evergreen | Overlap pine-green quilted panels above a ribbed knit cuff. |
+| Nitro | Sculpt swept red racing pads with a yellow pull tab and contrasting seams. |
+| Polar Ice | Pair pale blue insulated padding with a soft white rolled cuff. |
+| Asphalt | Use charcoal rubber panels, a treaded palm and reflective edging. |
+| Cosmic Gauntlet | Fit articulated metallic plates around the existing cosmic details and preserve finger movement during Cosmic Snap. |
+
 ## Economy
 
 Rewards are 150 cash for a PvP win and 60 for a loss, or 75 and 30 in practice. Participation is required. Forfeits pay nothing.

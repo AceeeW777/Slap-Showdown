@@ -1,5 +1,9 @@
 # Development handoff
 
+## 2026-12-30 · Full glove redesign approved
+
+Codex can start [the full roster](TASKS.md#full-glove-redesign) with Aurora and Solar Flare. Crates and OwnerCommands identify eight crate gloves plus Cosmic Gauntlet and Peppermint. Peppermint serves as the reference. The nine redesigns await implementation and fit checks.
+
 ## 2026-12-30 · Glove standard
 
 The producer selected the imported Peppermint design as the reference for future gloves. Crates lists Aurora and Solar Flare as Legendary. Codex can start the [signature impact prototypes](TASKS.md#glove-design-standard). Phone performance and effect readability remain untested. Peppermint’s final orientation check is still open.
