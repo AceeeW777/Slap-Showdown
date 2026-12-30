@@ -23,6 +23,14 @@ Show both health bars, turn, countdown, timing and damage. Use exaggerated slap 
 
 Inventory sections are Glove, Finisher and Sound Effect. Special items include Cosmic Gauntlet, Cosmic Snap, Board Breaker and FAAHH. Keep administrative grants separate from crate drops.
 
+## Proposed glove prototype
+
+Start with Peppermint, the free mitten, so testers can try the full flow without buying a crate. Keep the oversized silhouette readable across the ring. Give the mitten a curved finger pocket, separate thumb, padded palm and stitched cuff. Use broad candy stripes and subtle fabric texture. Check the shape from both fighters’ cameras.
+
+Selecting a glove shows a rotatable 3D preview. Use the same model and colors for the preview, shop thumbnail and equipped hand. Show the name, ownership and equipped state beside the preview. Dragging the model rotates it. Scrolling the list and equipping remain separate actions.
+
+During the swing, a short trail follows the hand. At confirmed contact, a brief burst marks the impact. Scale the burst with attack quality and reserve the strongest effect for perfect timing. A miss has no contact burst. Keep the glove, damage number and defense feedback visible through the effect.
+
 ## Economy
 
 Rewards are 150 cash for a PvP win and 60 for a loss, or 75 and 30 in practice. Participation is required. Forfeits pay nothing.

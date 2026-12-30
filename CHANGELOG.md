@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Design handoff
+
+Documented a proposed 3D glove, inventory preview and slap effects prototype for Codex. Documentation only.
+
 ### 2026-12-30 · Phase 2
 
 Separated Studio saves from live profiles, persisted free mitten claims and moved rewards to knockout so departures during finishers cannot cancel earned payouts. Tested in Studio only.

@@ -1,5 +1,9 @@
 # Development handoff
 
+## 2026-12-30 · Glove design handoff
+
+Studio Edit inspection found a basic glove part in Fighters, layered 2D art in InventoryView and existing trails and particles in Controller. The [prototype checklist](TASKS.md#glove-prototype--proposed-for-producer-approval) covers wrist alignment, touch controls and impact readability. Next step is producer review of the single-mitten scope. Visual fit and performance remain untested.
+
 ## 2026-12-30 · Documentation baseline
 
 The local workspace targets AceeeW777/Slap-Showdown. Read-only Studio MCP inspection confirmed the place, ten rings under Workspace.ShowdownArena.Rings, Christmas scenery and the modules below. No playtest or publication check was performed. The src directory mirrors the Studio hierarchy. Files ending in .server.luau are Scripts, .client.luau are LocalScripts, and plain .luau are ModuleScripts. This is a manual snapshot.
