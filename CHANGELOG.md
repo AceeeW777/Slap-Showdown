@@ -1,0 +1,18 @@
+# Change history
+
+## Unreleased
+
+### 2026-12-30
+
+Added the documentation baseline, team responsibilities, persistent update instructions and verification backlog. Documentation only.
+
+## Earlier milestones
+
+Recorded in development order. Exact dates and release status are unknown.
+
+1. Introduced timed 1v1 slap matches and solo practice.
+2. Expanded to ten outdoor rings with paired pads, personal avatars and central spawning.
+3. Randomized timing zones and introduced active defense with an opening advantage.
+4. Added slap reactions, special gloves, finishers and equipped sounds.
+5. Revised inventory, combat UI, seasonal island and lobby audio.
+6. Introduced match cash, glove crates, animated reveals and owner grant commands.

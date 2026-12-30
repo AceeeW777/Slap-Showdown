@@ -1,0 +1,12 @@
+# Issue register
+
+Prior reports below have recorded fixes. Current build verification is pending.
+
+| ID | Reported behavior | Regression check | Status |
+| --- | --- | --- | --- |
+| SS-001 | Friend could not see inventory HUD | Join as a non-owner with no special items. Open all tabs before and after a match and respawn. | Prior non-owner check passed. Recheck with a second account. |
+| SS-002 | Sand overlapped ring surfaces and flickered | Walk each ring perimeter and approach at low camera angles. Check that the deck stays visible and movement remains smooth. | Geometry adjustment previously recorded. Recheck all ten rings. |
+
+First-attacker advantage is a balance question tracked in [TASKS.md](TASKS.md). Save reliability across accounts is an open test, with no confirmed failure recorded here.
+
+For new reports include build, device, role, steps, expected and observed behavior, impact, fix and retest outcome. Omit private player information.
