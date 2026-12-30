@@ -6,6 +6,8 @@ The producer approved a seven-phase transition on 2026-12-30. The [roadmap](TASK
 
 ### Phase 1 training academy
 
+Training columns sit at X −17 and −31. Enter an unlocked circle to face the bag and lock into range. Each server hit drives the avatar’s shoulder and bag recoil. Jump or tap Jump to Exit to land outside the circle. Combat and death end training.
+
 Spawn facing a long, continuous challenge path. Reserve 15 numbered opponent positions with wider arenas at 5, 10 and 15. Place Basic within a few steps on the left, followed by the seven advanced bags. Put three PvP rings on the right, clear of through traffic. Keep Coach Bonk accessible. Reserve space near spawn for gloves, eggs and rebirths. Show Strength, the current gain and each bag’s unlock requirement on desktop and touch.
 
 | Minimum rebirths | Bag | Active multiplier |
@@ -26,6 +28,8 @@ Stage 1 sits at the lobby edge. The bridge continues outward through Stage 15. E
 ### Later progression
 
 #### Phase 2 bridge challenges
+
+Stage 1 starts at Z −182. Each subsequent stage is 40 studs farther out. A translucent red wall halfway to the next stage disappears individually on a saved clear. The server returns bypassing players six studs before the first locked wall. Finish a fight six studs before its opponent.
 
 Use the Challenge prompt to enter an available ring. A first clear unlocks the next opponent. Each replay KO pays the listed Wins again. Stage fights grant no cash. Strength at entry divided by the recommendation gives ratio r. Multiply incoming base damage by clamp(1.6 − 0.6r, 0.55, 1.6) and outgoing by clamp(0.4 + 0.6r, 0.4, 2), round, then apply timed defense. PvP and Coach Bonk retain their own rules.
 

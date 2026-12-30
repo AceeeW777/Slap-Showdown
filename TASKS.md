@@ -2,6 +2,12 @@
 
 ## Simulator roadmap
 
+### Phase 2 corrections
+
+- [x] Space stages 40 studs apart, enforce personal gates and verify unlock, bypass and rejoin.
+- [x] Clear the middle lane, lock training stance, animate hits and test desktop exit, death and combat cleanup.
+- [ ] Verify touch exit and shared bags with multiple players when authorized.
+
 ### Phase 2 bridge
 
 - [x] Add 15 voluntary challenges, crowned bosses, server combat scaling, sequential clears and replay Wins.

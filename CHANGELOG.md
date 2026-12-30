@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Bridge and training corrections
+
+Unpublished version 61 doubles approximate stage spacing, adds individual red gates, clears the walkway and adds animated bag training with jump release.
+
 ### 2026-12-30 · Phase 2 bridge challenges
 
 Added 15 opponents, three crowned bosses, stage-only Strength scaling, optional challenges and bridge return in unpublished Studio. Added Wins and stage progress to the existing profile and lobby HUD.

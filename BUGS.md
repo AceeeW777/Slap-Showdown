@@ -1,5 +1,9 @@
 # Issue register
 
+## SS-007 · Resolved in unpublished version 61
+
+Walking along the left lane marker could start training. The nearest pad edge now ends at X −11.5, clear of the marker at −5. During testing, initiating Coach Bonk while training also let delayed cleanup unanchor the fighter and end the match. Combat now owns the stance until ring cleanup. Solo retest confirmed anchoring during practice and free movement afterward.
+
 ## SS-006 · Stage details obscured, mitigated
 
 Approach Stage 15 from spawn with the camera close behind the avatar. The boss or screen edge could hide world signage. A nearby HUD panel now repeats the stage information. Verified [Queen Quake](StageBoss.jpg) in solo Studio. Touch layout remains unchecked.

@@ -1,5 +1,11 @@
 # Development handoff
 
+## 2026-12-30 · Bridge gates and bag controls
+
+Unpublished Studio version 61. Rollback version 59 includes ServerStorage.BeforeBridgeGates. Run assets/ExpandBridge.luau once on the old academy before starting the revised scripts. Verified all 15 centers at Z −182 through −742 and 14 gates. Isolated solo E challenge with automated timed inputs cleared Stage 1 and returned to −176. Gate 1 became invisible and noncolliding while [Gate 2 remained closed](GateLocked.jpg). Rejoin preserved both states. Bypass attempts at Z −710 before the win and −742 after rejoin returned to −196 and −236.
+
+[Basic lock](BagLock.jpg) gave +30 in ten seconds. Measured shoulder movement up to 1.79 radians and bag movement of 1.05 studs. Space exited outside the circle. Iron stayed unlocked for movement at zero rebirths and gave no lock. Death released the avatar. Coach handoff retest kept the fighter anchored and restored rotation and movement after forfeit. Normal datastore restored. Check touch jumping, simultaneous users and different avatar sizes later. Await producer review.
+
 ## 2026-12-30 · Phase 2 bridge
 
 Verified place 76374067063987 and universe 10796872547. Team Create 55 contains ServerStorage.BeforeStageChallenges for rollback. Use 58 for the unpublished build. Avoid intermediate QA versions. All four changed scripts matched Edit source. Temporary test controls were removed and the regular Studio datastore restored.
