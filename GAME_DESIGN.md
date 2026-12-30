@@ -1,5 +1,34 @@
 # Slap Showdown
 
+## Approved simulator direction
+
+The producer approved a seven-phase transition on 2026-12-30. The [roadmap](TASKS.md#simulator-roadmap) tracks delivery. The match and economy sections below describe the existing game during development.
+
+### Phase 1 training academy
+
+Spawn facing a long, continuous challenge path. Reserve 15 numbered opponent positions with wider arenas at 5, 10 and 15. Place Basic within a few steps on the left, followed by the seven advanced bags. Put three PvP rings on the right, clear of through traffic. Keep Coach Bonk accessible. Reserve space near spawn for gloves, eggs and rebirths. Show Strength, the current gain and each bag’s unlock requirement on desktop and touch.
+
+| Minimum rebirths | Bag | Active multiplier |
+| ---: | --- | ---: |
+| 0 | Basic | 2× |
+| 1 | Iron | 4× |
+| 2 | Steel | 8× |
+| 3 | Magma | 16× |
+| 4 | Thunder | 32× |
+| 5 | Plasma | 64× |
+| 6 | Void | 128× |
+| 7 | Celestial | 256× |
+
+Gain 1 Strength per second online. Each valid slap adds the bag multiplier in Strength. Both gains scale by (1 + rebirths) × glove multiplier × (1 + sum of equipped pet bonuses). Start at zero rebirths with neutral gear bonuses. Preserve fractional gains. Several players can share a bag. Each hit should move the bag away from contact, show the earned amount and spring back.
+
+Prototype at one accepted slap per second per player across all bags. Test holding or tapping on phone and desktop. Keep passive gain running while training. A first-time player training continuously earns 30 Strength in ten seconds. Measure time to first win before fixing stage targets.
+
+### Later progression
+
+Defeat 15 increasingly powerful NPCs for Wins, with bosses every fifth stage. Show recommended Strength and allow early challenges. Keep timed attack and defense. Rebirth resets Strength and stage progress while preserving Wins, unlocked gear and pets. Rebirth bonuses increase linearly forever.
+
+Spend Wins on original superpowered gloves with matching finishers, starting with a physical power glove that launches the defeated opponent across the map. Keep the launch cosmetic and contained to the match. Equip up to three pets from eggs purchased with Wins. Preserve existing inventories and cash separately. Prices, stage curves, rebirth costs and premium offers need balance testing.
+
 Studio inspection confirmed timing, rewards, crate weights and music settings. Player experience still needs a [multiplayer check](TASKS.md).
 
 ## Match loop

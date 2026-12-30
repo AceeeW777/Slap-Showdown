@@ -1,5 +1,25 @@
 # Slap Showdown backlog
 
+## Simulator roadmap
+
+Producer approved all seven phases on 2026-12-30. Codex starts with [Phase 1](GAME_DESIGN.md#phase-1-training-academy). Publishing requires separate approval.
+
+1. Build the academy, three rings, eight bags and Strength system.
+2. Add the 15 NPC stages and server-awarded Wins.
+3. Add rebirths, permanent linear bonuses and stage resets.
+4. Add glove purchases and power-specific finishers.
+5. Add eggs, pet ownership and three equipped slots.
+6. Balance PvP and implement leaderboards.
+7. Review monetization, polish and run release tests.
+
+### Phase 1 acceptance
+
+- [ ] Verify the place and preserve a current backup. Build a reversible academy layout with the full stage lane, accessible training and three working rings.
+- [ ] Replace ten-ring assumptions in Matches including allocation, rotation and pad polling. Verify all three rings, full capacity, disconnect, reuse and Coach Bonk.
+- [ ] Implement server-owned Strength. Validate range, unlock, player state and cadence across bags. Reject forged gains and training during combat. Test shared use and touch controls.
+- [ ] In isolated profiles check 10 idle seconds = 10 Strength and 10 Basic hits over those seconds = 30 total. At one rebirth, an Iron hit adds 8. At seven, Celestial adds 2,048. Test one below and at each unlock using fixtures.
+- [ ] Verify rejoin and old profile defaults, preserve cash and unlocks, and check respawning cannot duplicate ticks. Record screenshots, test evidence and open risks in PROGRESS.md.
+
 ## 3D impact pass
 
 - [x] Codex · Replace the HUD impact frames in Controller with [world-space effects](GAME_DESIGN.md#3d-slap-effects). Start with Aurora and Solar, then Nova and the shared hit. Use the existing server result and render locally once per hit. Keep temporary geometry noncolliding and clear it on interruption.

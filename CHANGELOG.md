@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Simulator kickoff
+
+Recorded the approved seven-phase plan, training rates, bag unlocks and Phase 1 acceptance checks. Design and planning only.
+
 ### 2026-12-30 · Ring impacts
 
 Replaced HUD sparks with client-side 3D streaks, aurora ribbons, a solar shock ring and orbiting cosmic shards. Added guard deflection and delayed perfect-hit flecks. Studio only.
