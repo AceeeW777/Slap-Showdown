@@ -2,6 +2,13 @@
 
 ## Simulator roadmap
 
+### Phase 3 rebirths
+
+- [x] Show cost, permanent rate, next unlock and reset summary with explicit confirm and cancel.
+- [x] Validate count, cost, combat and save outcome. Clear Strength and stages, restore spawn and retain permanent data.
+- [x] Exercise isolated progression, failed writes, duplicate requests, gate reset, training gains and rejoin.
+- [ ] Later QA should cover physical touch and interruption during a datastore response.
+
 ### Phase 2 corrections
 
 - [x] Space stages 40 studs apart, enforce personal gates and verify unlock, bypass and rejoin.

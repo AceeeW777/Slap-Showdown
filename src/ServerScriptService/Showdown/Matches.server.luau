@@ -145,6 +145,7 @@ local function play(m)
 end
 
 local function launch(index,a,b,stage)
+    if a:GetAttribute("Rebirthing") or (b and b:GetAttribute("Rebirthing")) then return end
     local m={a=a,b=b,stage=stage}
     if stage then
         m.ratio=a:GetAttribute("Strength")/stage.target

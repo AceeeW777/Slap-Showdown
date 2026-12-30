@@ -9,6 +9,12 @@ local rng=Random.new()
 local pending,ready,flushing={},{},{}
 local profiles,busy,last={},{},{}
 local Economy={}
+local rebirth=Instance.new("RemoteEvent")
+rebirth.Name="Rebirth"
+rebirth.Parent=shared
+local function cost(n)
+    return 2000*(n+1)*2^math.min(n,7)
+end
 local function empty() return {cash=0,owned={},processed={}} end
 local function sync(p,d)
     if not p.Parent then return end
@@ -20,6 +26,7 @@ local function sync(p,d)
         ready[p]=true
         p:SetAttribute("Strength",d.strength)
         p:SetAttribute("Rebirths",d.rebirths)
+        p:SetAttribute("RebirthCost",cost(d.rebirths))
     end
     p:SetAttribute("Wins",d.wins or 0)
     p:SetAttribute("Cleared",d.cleared or 0)
@@ -134,12 +141,15 @@ function Economy.train(p,amount)
 end
 
 local function flush(p)
-    while flushing[p] do task.wait(.1) end
+    while flushing[p] or p:GetAttribute("Rebirthing") do task.wait(.1) end
     local amount=pending[p]
     if not amount or amount==0 then return end
     flushing[p]=true
     pending[p]=0
-    local ok=transact(p,function(d) d.strength=(d.strength or 0)+amount end)
+    local generation=p:GetAttribute("Rebirths")
+    local ok=transact(p,function(d)
+        if (d.rebirths or 0)==generation then d.strength=(d.strength or 0)+amount end
+    end)
     if not ok then
         pending[p]+=amount
         p:SetAttribute("SaveError",true)
@@ -147,6 +157,47 @@ local function flush(p)
     end
     flushing[p]=nil
 end
+local function reset(p,expected)
+    if not ready[p] or busy[p] or flushing[p] or p:GetAttribute("Rebirthing") then return "Try again shortly" end
+    if expected~=p:GetAttribute("Rebirths") then return "Reopen to refresh" end
+    if p:GetAttribute("InMatch") then return "Finish your match first" end
+    local h=p.Character and p.Character:FindFirstChildOfClass("Humanoid")
+    if not h or h.Health<=0 or not Economy.returnToSpawn then return "Wait for spawn" end
+    local price=cost(expected)
+    if p:GetAttribute("Strength")<price then return "Train for more Strength" end
+    local unsaved=pending[p] or 0
+    local receipt=game.HttpService:GenerateGUID(false)
+    p:SetAttribute("Rebirthing",true)
+    local ok,data=pcall(function()
+        busy[p]=true
+        return commit(p,function(d)
+            if (d.rebirths or 0)~=expected or (d.strength or 0)+unsaved<price then return end
+            d.rebirthReceipt=receipt
+            d.strength=0
+            d.cleared=0
+            d.rebirths=expected+1
+        end)
+    end)
+    busy[p]=nil
+    local success=ok and data and data.rebirthReceipt==receipt
+    if success then
+        pending[p]=0
+        if p.Parent==Players then
+            p:SetAttribute("Strength",0)
+            p:SetAttribute("Rebirths",expected+1)
+            p:SetAttribute("RebirthCost",cost(expected+1))
+            sync(p,data)
+            Economy.returnToSpawn(p)
+        end
+    end
+    p:SetAttribute("Rebirthing",nil)
+    return success and "Complete" or "Save unconfirmed. Rejoin to verify."
+end
+rebirth.OnServerEvent:Connect(function(p,expected)
+    if p:GetAttribute("Rebirthing") then return end
+    local message=reset(p,expected)
+    if p.Parent==Players then rebirth:FireClient(p,message) end
+end)
 Players.PlayerRemoving:Connect(function(p)
     ready[p]=nil
     flush(p)

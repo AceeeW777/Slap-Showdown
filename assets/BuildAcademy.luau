@@ -81,7 +81,7 @@ end
 for i,n in {"GLOVES","EGGS","REBIRTHS"} do
     local x=(i-2)*20
     local a=floor(plaza,n,V(x,0,-9),V(15,.26,12),"415477")
-    sign(a,n.."  /  SOON",140,27,40)
+    sign(a,n=="REBIRTHS" and n or n.."  /  SOON",140,27,40)
 end
 for i=0,11 do
     for _,s in {-1,1} do

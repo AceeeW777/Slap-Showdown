@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Phase 3 rebirths
+
+Added the lobby confirmation panel, server-validated persistent resets and training-to-spawn handoff in unpublished Studio version 64. Strength flushes check the rebirth count to avoid carrying earlier gains forward.
+
 ### 2026-12-30 · Bridge and training corrections
 
 Unpublished version 61 doubles approximate stage spacing, adds individual red gates, clears the walkway and adds animated bag training with jump release.

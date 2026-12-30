@@ -1,5 +1,13 @@
 # Development handoff
 
+## 2026-12-30 · Phase 3 rebirths
+
+Verified place 76374067063987 and universe 10796872547. Team Create rollback 62 includes ServerStorage.BeforeRebirth. Unpublished version 64 matches all four edited scripts. Test profile seeding and failure injection removed. Normal Studio store restored.
+
+Solo isolated checks used synthetic balances. [Confirmation](RebirthPanel.jpg) from Basic reset Strength and four clears to zero, released the stance, returned to spawn and closed gates. Wins, cash and an inventory flag survived. [Iron](IronRebirth.jpg) gained 30 in 3 seconds. Cancel closed the panel. Insufficient, stale, in-match and simulated failed writes did not reset the profile. Three concurrent requests at the second threshold produced one reset. [Rejoin](RebirthRejoin.jpg) kept two rebirths, 3×, zero clears, retained balances and a 24,000 next cost. Steel gained 81 in 3 seconds. Rule checks covered all bag tiers at counts 0–9 and the exponent cap. Later tiers were not played end to end.
+
+Review before any further phase. Physical touch, simultaneous servers, ambiguous network timeouts and multiplayer were not tested. No publishing.
+
 ## 2026-12-30 · Bridge gates and bag controls
 
 Unpublished Studio version 61. Rollback version 59 includes ServerStorage.BeforeBridgeGates. Run assets/ExpandBridge.luau once on the old academy before starting the revised scripts. Verified all 15 centers at Z −182 through −742 and 14 gates. Isolated solo E challenge with automated timed inputs cleared Stage 1 and returned to −176. Gate 1 became invisible and noncolliding while [Gate 2 remained closed](GateLocked.jpg). Rejoin preserved both states. Bypass attempts at Z −710 before the win and −742 after rejoin returned to −196 and −236.

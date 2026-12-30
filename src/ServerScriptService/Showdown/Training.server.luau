@@ -83,7 +83,26 @@ local function locate(p,reb)
     end
 end
 
+function economy.returnToSpawn(p)
+    release(p,false)
+    blocked[p]=nil
+    ticks[p]=os.clock()
+    last[p]=nil
+    p:SetAttribute("TrainingZone",nil)
+    local ch=p.Character
+    local root=ch and ch:FindFirstChild("HumanoidRootPart")
+    local h=ch and ch:FindFirstChildOfClass("Humanoid")
+    if root and h and h.Health>0 then
+        h.Sit=false
+        root.Anchored=false
+        root.AssemblyLinearVelocity=Vector3.zero
+        root.AssemblyAngularVelocity=Vector3.zero
+        ch:PivotTo(arena.Plaza.SpawnLocation.CFrame+Vector3.new(0,4,0))
+    end
+end
+
 local function update(p,now)
+    if p:GetAttribute("Rebirthing") then return end
     local previous=ticks[p] or now
     local elapsed=math.floor(now-previous)
     ticks[p]=previous+elapsed

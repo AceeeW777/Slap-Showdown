@@ -1,5 +1,9 @@
 # Issue register
 
+## Phase 3 verification gap
+
+A simulated write failure while training left the profile unchanged. A timeout after a successful remote write remains untested. Rejoin to verify any unconfirmed result. Future QA should interrupt the datastore response and check the saved count, Strength and clears after reconnecting.
+
 ## SS-007 · Resolved in unpublished version 61
 
 Walking along the left lane marker could start training. The nearest pad edge now ends at X −11.5, clear of the marker at −5. During testing, initiating Coach Bonk while training also let delayed cleanup unanchor the fighter and end the match. Combat now owns the stance until ring cleanup. Solo retest confirmed anchoring during practice and free movement afterward.
