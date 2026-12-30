@@ -95,7 +95,11 @@ local function play(m)
         m.hp[other]=math.max(0,m.hp[other]-damage)
         display(m,string.upper(result).."   •   "..damage)
         local soundKey=damage>0 and Gear.has(actor,"Fahh") and "Fahh" or nil
-        announce(m,"Impact",result,damage,other,m.hp,grade,saved,soundKey,actor and actor:GetAttribute("Gear_Mitten")==true,signature)
+        local head=m.rigs[other].model:FindFirstChild("Head")
+        local axis=origin.RightVector*(other==1 and -1 or 1)
+        local center=head and head.Position or origin*Vector3.new(other==1 and -2 or 2,8.8,0)
+        local contact=CFrame.fromMatrix(center-axis*.65-Vector3.yAxis*.28,axis,Vector3.yAxis)
+        announce(m,"Impact",result,damage,other,m.hp,grade,saved,soundKey,actor and actor:GetAttribute("Gear_Mitten")==true,signature,contact)
         if soundKey then
             shared.SlapSound:FireAllClients(soundKey,m.ring:GetAttribute("RingFrame").Position,m.a,m.b)
         end

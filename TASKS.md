@@ -2,7 +2,7 @@
 
 ## 3D impact pass
 
-- [ ] Codex · Replace the HUD impact frames in Controller with [world-space effects](GAME_DESIGN.md#3d-slap-effects). Start with Aurora and Solar, then Nova and the shared hit. Use the existing server result and render locally once per hit. Keep temporary geometry noncolliding and clear it on interruption.
+- [x] Codex · Replace the HUD impact frames in Controller with [world-space effects](GAME_DESIGN.md#3d-slap-effects). Start with Aurora and Solar, then Nova and the shared hit. Use the existing server result and render locally once per hit. Keep temporary geometry noncolliding and clear it on interruption.
 - [ ] Film each effect from front and side. Move the camera during the burst to verify depth and occlusion. Check both swing directions, blocks, perfect hits and misses. Verify damage and next prompt stay readable.
 - [ ] Compare phone frame times before and after with two active rings. Reduce secondary particles first on low graphics. Verify both clients see the correct glove and no effects survive rematches.
 

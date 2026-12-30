@@ -1,5 +1,9 @@
 # Development handoff
 
+## 2026-12-30 · 3D impact implementation
+
+Matches captures the head position and attack axis at contact. Controller keeps damage on the HUD and runs Impact3D locally. The solo renderer matrix passed 80 cases covering shared, Peppermint, Solar, Aurora and Nova in both directions with each grade and block state. Checked noncolliding geometry, no geometry on misses and final cleanup. [Moving-camera samples](ImpactDepth.jpg) show a staged spherical occluder, not a live opponent. Multiplayer checks stopped at producer request without usable client reports. Temporary test scripts removed and normal reward code verified. Continuous video, phone timings and low graphics comparisons remain outstanding.
+
 ## 2026-12-30 · 3D impact direction
 
 Controller currently projects the target onto the HUD and draws the three signature impacts with UI frames. The producer requested more depth and motion. Codex’s [next pass](TASKS.md#3d-impact-pass) starts with Aurora and Solar Flare. Contact alignment and mobile cost await Studio verification.

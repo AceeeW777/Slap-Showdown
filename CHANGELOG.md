@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Ring impacts
+
+Replaced HUD sparks with client-side 3D streaks, aurora ribbons, a solar shock ring and orbiting cosmic shards. Added guard deflection and delayed perfect-hit flecks. Studio only.
+
 ### 2026-12-30 · 3D impact brief
 
 Specified world-space impacts and camera checks for shared and signature hits. Design only.
