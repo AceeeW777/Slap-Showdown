@@ -19,4 +19,5 @@
 
 - [x] Export and compare all 13 scripts with Studio.
 - [x] Copy the existing local place and verify embedded scripts.
-- [ ] Confirm a fresh Studio export and reopen a duplicate for a restore test.
+- [x] Verify the fresh Studio export and its local copy.
+- [ ] Reopen a duplicate for a restore test in a separate Studio session.

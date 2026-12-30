@@ -22,4 +22,4 @@ The current Economy script skips the persistent store in Studio. Next, use an is
 
 ## 2026-12-30 · Phase 1 backup
 
-All 13 source files matched Studio editor text at place version 33. A local copy of the 01:48 save contained ShowdownArena and all 13 matching scripts. Later non-script edits remain unverified. Restore by opening a copy in Studio and comparing scripts by Explorer path before making changes. External assets and live player data remain separate.
+All 13 source files matched Studio editor text at place version 33. The fresh 12:38 export and Slap-Showdown-2026-12-30-1238.rbxl have identical SHA-256 hashes (f2a02395f8673283277fbb1a9c10281ab3e8e09af83210c1ec2bac1a805e9209). The file decoded through its end marker and contains the arena name, ten ring names and all 13 matching scripts. Studio reopening remains untested. Restore by opening a copy in Studio and comparing scripts by Explorer path before making changes. External assets and live player data remain separate.

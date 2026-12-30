@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Local backup verification
+
+Verified the 12:38 export against the local copy and checked its embedded script sources and ring names.
+
 ### 2026-12-30 · Phase 1
 
 Added 13 Luau files and excluded local place backups from Git. Verified the local snapshot against editor source. No gameplay changes.
