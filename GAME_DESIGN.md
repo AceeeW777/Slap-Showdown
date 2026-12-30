@@ -1,6 +1,6 @@
 # Slap Showdown
 
-Working design from prior development sessions. See [verification status](PROGRESS.md) before treating values as current.
+Studio inspection confirmed timing, rewards, crate weights and music settings. Player experience still needs a [multiplayer check](TASKS.md).
 
 ## Match loop
 
@@ -25,9 +25,9 @@ Inventory sections are Glove, Finisher and Sound Effect. Special items include C
 
 ## Economy
 
-Prior reward values are 150 cash for a PvP win and 60 for a loss, or 75 and 30 in practice. Participation is required. Forfeits pay nothing.
+Rewards are 150 cash for a PvP win and 60 for a loss, or 75 and 30 in practice. Participation is required. Forfeits pay nothing.
 
-| Crate | Cost | Reported drop weights |
+| Crate | Cost | Drop weights |
 | --- | ---: | --- |
 | Frost | 100 | Polar Ice 60%, Evergreen 27%, Glacier 10%, Aurora 3% |
 | Voltage | 200 | Asphalt 40%, Nitro 35%, Plasma 20%, Solar Flare 5% |

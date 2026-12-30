@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Studio verification
+
+Checked arena structure, timing, economy and owner permissions against the open place. Documented the Studio save limitation and integrated the existing README.
+
 ### 2026-12-30
 
 Added the documentation baseline, team responsibilities, persistent update instructions and verification backlog. Documentation only.

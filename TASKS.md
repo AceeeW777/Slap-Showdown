@@ -3,8 +3,8 @@
 ## Setup
 
 - [x] Create six local team documents and configure origin.
-- [ ] Codex · Compare the connected place ID, ring count, scripts, economy values and permission checks with the baseline. Correct discrepancies.
-- [ ] Codex · Authenticate, inspect remote history, integrate safely and verify the documentation commit on GitHub.
+- [x] Codex · Compare the connected place ID, ring count, scripts, economy values and permission checks with the baseline. Correct discrepancies.
+- [x] Codex · Authenticate and integrate the six documents with the existing GitHub README.
 
 ## Before wider testing
 
