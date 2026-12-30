@@ -1,3 +1,4 @@
+local build=require(game.ReplicatedStorage.Showdown.GloveModels)
 local Players=game:GetService("Players")
 local shared=game.ReplicatedStorage.Showdown
 local Gear={}
@@ -25,6 +26,7 @@ local function glove(p)
         local side=p:GetAttribute("BlueCorner") and "Left" or "Right"
         local hand=ch:FindFirstChild(side.."Hand") or ch:FindFirstChild(side.." Arm")
         if not hand then return end
+        if skin and build(skin[1],side,hand) then return end
         local m=Instance.new("Model",ch) m.Name="Peppermint"
         local function part(y,z,w,h,d,c,round)
             local a=Instance.new("Part")
@@ -75,64 +77,14 @@ local function glove(p)
     local side=p:GetAttribute("BlueCorner") and "Left" or "Right"
     local hand=ch:FindFirstChild(side.."Hand") or ch:FindFirstChild(side.." Arm")
     if not hand then return end
-    local model=Instance.new("Model",ch) model.Name="Cosmic Gauntlet"
-    local scale=math.clamp(hand.Size.X,.78,1.25)
-    local s=side=="Left" and -1 or 1
-    local gold,bright,bronze,shade="C99348","FFCF79","8B5426","35251F"
-    local function make(n,x,y,z,w,h,d,color,angle,shape,glow)
-        local a=Instance.new("Part")
-        a.Name=n a.Size=V(w,h,d)*scale a.Color=Color3.fromHex(color)
-        a.CanCollide=false a.CanTouch=false a.CanQuery=false a.Massless=true
-        a.Material=glow and Enum.Material.Neon or Enum.Material.Metal
-        if shape then a.Shape=shape end
-        a.CFrame=hand.CFrame*CF(0,hand.Size.Y>1 and -.76 or 0,0)*CF(s*x*scale,y*scale,z*scale)*CFrame.Angles(angle or 0,0,0)
-        a.Parent=model
-        local weld=Instance.new("WeldConstraint",a) weld.Part0=hand weld.Part1=a
-        return a
-    end
-    local cyl=Enum.PartType.Cylinder
-    local ball=Enum.PartType.Ball
-    local function cuff(y,h,r,c)
-        local a=make("Vambrace",0,y,0,h,r,r,c,0,cyl)
-        a:FindFirstChildOfClass("WeldConstraint"):Destroy()
-        a.CFrame=a.CFrame*CFrame.Angles(0,0,math.pi/2)
-        local w=Instance.new("WeldConstraint",a) w.Part0=hand w.Part1=a
-    end
-    cuff(.51,.25,1.32,bronze)
-    cuff(.64,.12,1.4,bright)
-    for i=1,5 do cuff(.6+i*.2,.23,1.23+i*.073,gold) end
-    cuff(1.72,.1,1.66,bronze)
-    cuff(1.81,.13,1.75,bright)
-    make("Cuff ridge",.765,1.32,0,.12,.84,.41,bronze)
-    make("Cuff inlay",.84,1.32,0,.05,.76,.32,gold)
-    for _,dir in {-1,1} do
-        make("Chevron",.75,.87,.26*dir,.1,.14,.68,bright,dir*.58)
-        for j=1,3 do make("Engraving",.88,1.1+.17*j,.06*dir,.035,.04,.16,bronze,dir*.66) end
-    end
-    make("Palm",0,0,0,1.06,1.02,1.26,bronze)
-    make("Backplate",.47,.02,0,.25,1.08,1.43,gold)
-    make("Palm shield",-.51,0,0,.13,.95,1.29,gold)
-    local function jewel(x,y,z,r,c)
-        make("Socket",x,y,z,.095,r*1.54,r*1.54,bronze,0,cyl)
-        make("Gold rim",x+.052,y,z,.08,r*1.29,r*1.29,bright,0,cyl)
-        make("Gem",x+.08,y,z,r,r,r,c,0,ball,true)
-        make("Glint",x+.48*r+.075,y+.15*r,z-.12*r,r*.19,r*.19,r*.19,"FFF9D9",0,ball,true)
-    end
-    make("Sunburst",.61,.135,0,.08,.58,.58,bronze,.785)
-    jewel(.69,.13,0,.37,"FFC21B")
-    for index,color in {"FF7915","FF203C","1679FF","A333FF"} do
-        local z=(2.5-index)*.35
-        local len=({.73,.91,1,.89})[index]
-        jewel(.62,-.32,z,.192,color)
-        make("Joint",0,-.46-len*.41,z,.69,len,.3,shade)
-        make("Digit",0,-.61,z,.84,.34,.314,gold)
-        make("Fluting",.43,-.62,z,.035,.23,.077,bronze)
-        make("Segment",0,-.48-len*.57,z,.76,len*.26,.31,bright)
-        make("Fingertip",0,-.46-len*.88,z,.66,len*.25,.31,gold)
-    end
-    make("Thumb joint",-.12,-.06,-.8,.65,.69,.44,bronze,-.48)
-    make("Thumb",-.16,-.43,-.99,.56,.54,.42,gold,-.36)
-    jewel(.245,-.08,-.88,.23,"36FF61")
+    build("Nova",side,hand)
+end
+function Gear.signature(p)
+    if not p or not p.Character then return nil end
+    local skin=skins[p:GetAttribute("Skin")]
+    local m=p.Character:FindFirstChild("Peppermint")
+    if m and skin and skin[3]=="Legendary" and m:GetAttribute("Design")==skin[1] then return skin[1] end
+    return nil
 end
 function Gear.grantSound(p)
     p:SetAttribute("Owns_Fahh",true)

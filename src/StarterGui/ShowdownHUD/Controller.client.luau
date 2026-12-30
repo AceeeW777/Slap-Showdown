@@ -118,7 +118,7 @@ local function hp(values)
         Tween:Create(bars[i],TweenInfo.new(.18),{Size=UDim2.fromScale(v/100,1)}):Play()
     end
 end
-local function burst(target,damage,quality,peppermint,blocked)
+local function burst(target,damage,quality,peppermint,blocked,signature)
     local point=cam:WorldToViewportPoint(origin*Vector3.new(target==1 and -2 or 2,8.8,0))
     local x,y=point.X/cam.ViewportSize.X,point.Y/cam.ViewportSize.Y-.08
     local text=box(fight,"Damage",x,y,.18,.13,nil,"−"..damage,45)
@@ -127,6 +127,51 @@ local function burst(target,damage,quality,peppermint,blocked)
     Tween:Create(text,TweenInfo.new(.85),{Position=UDim2.fromScale(x,y-.2),TextTransparency=1}):Play()
     Tween:Create(stroke,TweenInfo.new(.85),{Transparency=1}):Play()
     game.Debris:AddItem(text,.86)
+    local power=(quality=="Perfect" and 1 or quality=="Good" and .78 or .55)*(blocked and .72 or 1)
+    if signature=="Solar" or signature=="Aurora" then
+        local fx=Instance.new("Frame")
+        fx.Name=signature.."Impact"
+        fx.AnchorPoint=Vector2.new(.5,.5)
+        fx.BackgroundTransparency=1
+        fx.Position=UDim2.fromScale(x,y+.08)
+        local diameter=math.clamp(cam.ViewportSize.Y*.32,76,244)*power
+        fx.Size=UDim2.fromOffset(diameter,diameter)
+        fx.Parent=fight
+        game.Debris:AddItem(fx,.58)
+        local function fade(v,t,pos)
+            Tween:Create(v,TweenInfo.new(t),{Position=pos,BackgroundTransparency=1}):Play()
+        end
+        if signature=="Solar" then
+            local ring=box(fx,"Halo",.5,.5,.08,.08,"FFB428")
+            ring.BackgroundTransparency=1
+            Instance.new("UICorner",ring).CornerRadius=UDim.new(1,0)
+            local line=Instance.new("UIStroke",ring)
+            line.Thickness=3*power line.Color=C("FFE065")
+            Tween:Create(ring,TweenInfo.new(.35),{Size=UDim2.fromScale(.85,.85)}):Play()
+            Tween:Create(line,TweenInfo.new(.35),{Transparency=1}):Play()
+            for j=1,10 do
+                local a=math.pi*j/5
+                local ray=box(fx,"Ray",.5,.5,.19,.035,"FF8725")
+                ray.Rotation=math.deg(a)
+                fade(ray,.32,UDim2.fromScale(.5+.55*math.cos(a),.5+.55*math.sin(a)))
+            end
+        else
+            for side=-1,1,2 do
+                for j=1,12 do
+                    task.delay(j*.018,function()
+                        if not fx.Parent or not fight.Visible then return end
+                        local t=j/12
+                        local u=.5+side*.24*math.sin(t*5)
+                        local v=.54-.65*t
+                        local strip=box(fx,"Ribbon",u,v,.055,.135,side==1 and "68FFCC" or "C882FF")
+                        strip.Rotation=math.deg(math.atan(side*1.85*math.cos(t*5)))
+                        Tween:Create(strip,TweenInfo.new(.28),{Size=UDim2.fromScale(.014,.014),Position=UDim2.fromScale(u+side*.05,v-.1),BackgroundTransparency=1}):Play()
+                    end)
+                end
+            end
+        end
+        return
+    end
     local count=peppermint and (quality=="Perfect" and 18 or quality=="Good" and 12 or 7) or 14
     if peppermint and blocked then count=math.ceil(count*.65) end
     for j=1,count do
@@ -200,7 +245,7 @@ local crashAt
 local function queued(value)
     duel.Visible=not value practice.Visible=not value cancel.Visible=value
 end
-feed.OnClientEvent:Connect(function(event,a,b,c,d,e,yellowStart,greenStart,width)
+feed.OnClientEvent:Connect(function(event,a,b,c,d,e,yellowStart,greenStart,width,signature)
     if event=="Full" then title.Text="ALL RINGS BUSY" elseif event=="Queue" then
         queued(true)
         title.Text=b and "ARENA BUSY  •  IN QUEUE" or "WAITING FOR A RIVAL"
@@ -255,7 +300,7 @@ feed.OnClientEvent:Connect(function(event,a,b,c,d,e,yellowStart,greenStart,width
 
             local equippedSound=greenStart -- Impact payload: attacker sound key
             sounds.Hit.Volume=equippedSound and .12 or .63
-            shake=b*.009 burst(c,b,a,width,yellowStart>0) play("Hit",1.5-b*.022)
+            shake=b*.009 burst(c,b,a,width,yellowStart>0,signature) play("Hit",1.5-b*.022)
         end
     elseif event=="CosmicSnap" then
         turn=nil panel.Visible=false timer.Text="KO"

@@ -90,11 +90,12 @@ local function play(m)
         damage-=saved
         send(actor,"Stop",turn.x)
         send(defender,"Stop",turn.guard)
+        local signature=Gear.signature(actor)
         Fighters.swing(m.rigs[attacker],m.rigs[other],damage,grade)
         m.hp[other]=math.max(0,m.hp[other]-damage)
         display(m,string.upper(result).."   •   "..damage)
         local soundKey=damage>0 and Gear.has(actor,"Fahh") and "Fahh" or nil
-        announce(m,"Impact",result,damage,other,m.hp,grade,saved,soundKey,actor and actor:GetAttribute("Gear_Mitten")==true)
+        announce(m,"Impact",result,damage,other,m.hp,grade,saved,soundKey,actor and actor:GetAttribute("Gear_Mitten")==true,signature)
         if soundKey then
             shared.SlapSound:FireAllClients(soundKey,m.ring:GetAttribute("RingFrame").Position,m.a,m.b)
         end

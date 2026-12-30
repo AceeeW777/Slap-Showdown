@@ -149,9 +149,15 @@ return function(gui,owner,shared)
         for _,it in crate.items do if it[1]==id then sequence[25]=it end end
         roll={start=os.clock(),items=sequence}
     end
-    local function preview(parent,x,y,size)
+    local function preview(parent,x,y,size,id)
         local template=shared:FindFirstChild("PeppermintPrototype")
-        if not template or not template:IsA("BasePart") then return false end
+        local glove
+        if id then
+            glove=require(shared.GloveModels)(id,"Right")
+        elseif template and template:IsA("BasePart") then
+            glove=template:Clone()
+        end
+        if not glove then return false end
         local view=Instance.new("ViewportFrame")
         view.Name="PeppermintPreview"
         view.Size=UDim2.fromOffset(size,size)
@@ -164,7 +170,7 @@ return function(gui,owner,shared)
         camera.FieldOfView=35
         camera.CFrame=CFrame.new(0,0,3.75)
         view.CurrentCamera=camera
-        local glove=template:Clone()
+        if id=="Nova" then camera.CFrame=CFrame.new(0,0,6.7) end
         glove.Parent=view
         local yaw=1.15
         local function rotate()
@@ -195,6 +201,7 @@ return function(gui,owner,shared)
         local function mark(x,y,w,h,col,angle,r)
             local b=block(tile,"Detail",x,y,w,h,col,r or 2) b.Rotation=angle or 0
         end
+        if (item[6] or item[1]=="Nova") and preview(tile,39,39,78,item[1]) then return end
         if item[6] then gloveArt(tile,39,39,.78,item[5],item[6])
         elseif item[1]=="Mitten" then
             if preview(tile,39,39,78) then return end

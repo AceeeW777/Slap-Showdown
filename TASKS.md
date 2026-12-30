@@ -2,6 +2,10 @@
 
 ## Full glove redesign
 
+- [x] Build shared 3D models for the eight crate IDs and Nova, wire Legendary impacts and capture a staged comparison.
+- [x] Check both weld targets and preview part counts in solo Studio.
+- [ ] Verify ownership through real Equip requests, Snap motion, mobile fit and simultaneous rings before sign-off.
+
 Producer approved the full roster on 2026-12-30. Codex owns Studio implementation and testing in the order below. Apply the [art directions](GAME_DESIGN.md#existing-glove-redesign) and [verification checklist](#glove-design-standard) to each batch. Publishing requires separate approval.
 
 - [ ] First build Aurora and Solar Flare as complete 3D gloves with matching inventory previews and signature impacts. Capture both beside Peppermint at match distance.

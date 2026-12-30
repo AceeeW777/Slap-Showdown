@@ -1,5 +1,9 @@
 # Development handoff
 
+## 2026-12-30 · Roster implementation
+
+[Staged Studio comparison](GloveComparison.jpg) shows Aurora, Peppermint and Solar at match distance and in preview frames. GloveModels builds the nine redesigns from primitives with no additional uploaded assets. Solo Studio checked both hand welds and preview part counts for Aurora (22), Solar (30), Glacier (9), Plasma (11), Pine (14), Nitro (12), Polar (10), Asphalt (16) and Nova (79). Mitten retained mesh 121819712803639. Test attributes were temporary. Only Aurora and Solar returned signatures. Injected Weak, defended Good, Perfect and Miss events produced three signature frames per glove, zero shared sparks and no surviving frames. Final solo console clean. Still needed are real inventory permissions, Snap and swing checks, two clients, simultaneous rings, mobile, low graphics and grayscale footage and frame timings. Unpublished.
+
 ## 2026-12-30 · Full glove redesign approved
 
 Codex can start [the full roster](TASKS.md#full-glove-redesign) with Aurora and Solar Flare. Crates and OwnerCommands identify eight crate gloves plus Cosmic Gauntlet and Peppermint. Peppermint serves as the reference. The nine redesigns await implementation and fit checks.

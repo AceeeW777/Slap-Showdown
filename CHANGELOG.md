@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Roster prototype
+
+Shared the 3D models between inventory and combat. Added server-selected Aurora ribbons and Solar Flare rays and ring. Studio only.
+
 ### 2026-12-30 · Full glove redesign
 
 Recorded producer approval and art direction for all nine remaining gloves, starting with Aurora and Solar Flare. Documentation only.
