@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · 3D impact brief
+
+Specified world-space impacts and camera checks for shared and signature hits. Design only.
+
 ### 2026-12-30 · Extended glove effects
 
 Lengthened walking and strike trails for Aurora, Solar Flare and Cosmic Gauntlet. Added themed particles, a cosmic orbit impact and slower hit fades. Studio only.

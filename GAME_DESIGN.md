@@ -37,12 +37,19 @@ During the swing, a short trail follows the hand. At confirmed contact, a brief 
 
 Use the imported Peppermint mitten as the quality reference for every new or redesigned glove. Give each glove its own silhouette, materials and detailing. Match Peppermint’s padded volume, distinct thumb, fitted cuff and readable shape at match distance. Use the same 3D asset for combat and the rotatable inventory preview. Check both wrists through the full swing.
 
-Every Legendary or higher glove gets a unique impact animation recognizable by shape and motion even without color. Common through Epic use the shared hit effect. Use the equipped glove’s assigned tier. Special items need an explicit qualifying tier.
+### 3D slap effects
+
+The swing trail follows the glove. At confirmed contact, capture the strike position and swing direction in the ring. Let the impact travel independently as the glove pulls back. Use geometry with depth for the main shapes and particles for small details. The defender should briefly hide parts that pass behind them. Keep damage numbers on the HUD.
+
+The shared hit sends a compact spray of tapered streaks along the strike, then a few slower flecks fall away. Legendary and higher gloves and the special Cosmic Gauntlet replace it with a signature recognizable by motion alone.
 
 | Glove | Proposed signature on confirmed contact |
 | --- | --- |
-| Aurora | Two mint and violet ribbons curl upward from the contact point and dissolve into pinpricks of light. |
-| Solar Flare | A gold ring expands once as short orange rays shoot outward and fade. |
+| Aurora | Mint and violet ribbons spiral around opposite sides of the struck shoulder. One sweeps forward while the other slips behind, then both rise and unravel into drifting lights. |
+| Solar Flare | A hot core flashes at contact. A tilted gold shock ring expands perpendicular to the swing as orange fragments tumble outward, arc down and cool to red. |
+| Cosmic Gauntlet | Faceted shards pull inward along two crossing orbits, pause for a beat, then scatter past the strike in a fan of starlight. |
+
+On a defended hit, compress the effect against the guard and deflect debris sideways. A perfect attack adds a delayed second motion to the same burst. Clear the view before the next timing prompt.
 
 Replace the shared spark burst for that hit. Keep attack grade and defense readable through burst intensity. Misses produce no impact. Preserve equipped sounds, timing, damage and rewards. Keep the effect local to the strike and clear of the HUD.
 
