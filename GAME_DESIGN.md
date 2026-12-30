@@ -21,7 +21,7 @@ Spawn facing a long, continuous challenge path. Reserve 15 numbered opponent pos
 
 Gain 1 Strength per second online. Each valid slap adds the bag multiplier in Strength. Both gains scale by (1 + rebirths) × glove multiplier × (1 + sum of equipped pet bonuses). Start at zero rebirths with neutral gear bonuses. Preserve fractional gains. Several players can share a bag. Each hit should move the bag away from contact, show the earned amount and spring back.
 
-Prototype at one accepted slap per second per player across all bags. Test holding or tapping on phone and desktop. Keep passive gain running while training. A first-time player training continuously earns 30 Strength in ten seconds. Measure time to first win before fixing stage targets.
+The server accepts one slap per second per player across all bags within nine studs. Hold E or press and hold the training button. Passive gains continue during matches. Strength saves in batches every 30 seconds and on exit. Test holding or tapping on phone and desktop. Keep passive gain running while training. A first-time player training continuously earns 30 Strength in ten seconds. Measure time to first win before fixing stage targets.
 
 ### Later progression
 
@@ -33,7 +33,7 @@ Studio inspection confirmed timing, rewards, crate weights and music settings. P
 
 ## Match loop
 
-Players spawn between two facing rows of five outdoor rings on a Christmas island. Two distinct players take opposite pads in the same ring and compete with their own avatars. Coach Bonk provides solo practice.
+Players spawn facing the academy lane with Basic on the left and three PvP rings on the right. Two distinct players take opposite pads in the same ring and compete with their own avatars. Coach Bonk provides solo practice.
 
 Each contestant starts at 100 HP. Randomly select the first attacker. Both players have 10 seconds to time their respective attack and defense by tapping or pressing Space. Resolve damage on the server, then swap roles until knockout. Announce the winner and return players to the lobby.
 

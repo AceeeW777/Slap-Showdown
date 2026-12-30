@@ -14,11 +14,13 @@ Producer approved all seven phases on 2026-12-30. Codex starts with [Phase 1](GA
 
 ### Phase 1 acceptance
 
-- [ ] Verify the place and preserve a current backup. Build a reversible academy layout with the full stage lane, accessible training and three working rings.
-- [ ] Replace ten-ring assumptions in Matches including allocation, rotation and pad polling. Verify all three rings, full capacity, disconnect, reuse and Coach Bonk.
-- [ ] Implement server-owned Strength. Validate range, unlock, player state and cadence across bags. Reject forged gains and training during combat. Test shared use and touch controls.
-- [ ] In isolated profiles check 10 idle seconds = 10 Strength and 10 Basic hits over those seconds = 30 total. At one rebirth, an Iron hit adds 8. At seven, Celestial adds 2,048. Test one below and at each unlock using fixtures.
-- [ ] Verify rejoin and old profile defaults, preserve cash and unlocks, and check respawning cannot duplicate ticks. Record screenshots, test evidence and open risks in PROGRESS.md.
+- [x] Verify the place and preserve a current backup. Build a reversible academy layout with the full stage lane, accessible training and three working rings.
+- [x] Replace ten-ring assumptions in Matches including allocation, rotation and pad polling. Verify all three rings, full capacity, disconnect, reuse and Coach Bonk.
+- [x] Implement server-owned Strength. Validate range, unlock, player state and cadence across bags. Reject forged gains and training during combat. Test shared use and touch controls.
+- [x] In isolated profiles check 10 idle seconds = 10 Strength and 10 Basic hits over those seconds = 30 total. At one rebirth, an Iron hit adds 8. At seven, Celestial adds 2,048. Test one below and at each unlock using fixtures.
+- [x] Verify rejoin and old profile defaults, preserve cash and unlocks, and check respawning cannot duplicate ticks. Record screenshots, test evidence and open risks in PROGRESS.md.
+
+Verification used solo Studio, virtual touch and isolated fixtures. See [evidence and limitations](PROGRESS.md#2026-12-30--phase-1-academy).
 
 ## 3D impact pass
 

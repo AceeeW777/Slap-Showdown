@@ -47,7 +47,7 @@ local title=box(lobby,"Header",.363,.345,.51,.35,nil,"SLAP'EM UP",24)
 title.TextXAlignment=Enum.TextXAlignment.Left
 local duel=box(lobby,"Guide",.37,.694,.525,.25,nil,"1v1  •  Stand on opposite pads",16)
 duel.TextXAlignment=Enum.TextXAlignment.Left duel.TextColor3=C("B4C7E6")
-local practice=box(lobby,"Practice",.815,.5,.31,.66,"307AFF","PRACTICE",18,true,10)
+local practice=box(lobby,"Practice",.815,.5,.31,.66,"307AFF","COACH BONK",16,true,10)
 sheen(practice,"FFFFFF","BCD7FF")
 local cancel=box(lobby,"Cancel",.815,.5,.31,.66,gray,"LEAVE QUEUE",16,true,9)
 cancel.Visible=false
@@ -420,29 +420,15 @@ shared.Motion.OnClientEvent:Connect(function(ch,side,damage,recoil,grade)
         end
     end)
 end)
--- Show both rows on arrival. Moving or entering a match gives control back immediately.
 local function overview(character)
-    local humanoid=character:WaitForChild("Humanoid",5)
-    if not humanoid or active then return end
-    local started=os.clock()
-    local center=Vector3.new(0,4,-26)
-    local conn
-    conn=Run.RenderStepped:Connect(function()
-        local elapsed=os.clock()-started
-        if active or elapsed>3 or humanoid.MoveDirection.Magnitude>.01 or not character.Parent then
-            conn:Disconnect()
-            if not active then
-                cam.CameraType=Enum.CameraType.Custom
-                cam.CameraSubject=humanoid
-                cam.CFrame=CFrame.lookAt(center+Vector3.new(-14,7,0),center)
-            end
-            return
-        end
-        local size=cam.ViewportSize
-        local height=math.max(95,126*size.Y/math.max(1,size.X))
-        cam.CameraType=Enum.CameraType.Scriptable
-        cam.CFrame=CFrame.lookAt(center+Vector3.new(0,height,height*.55),center)
-    end)
+    local h=character:WaitForChild("Humanoid",5)
+    local root=character:WaitForChild("HumanoidRootPart",5)
+    if not h or not root or active then return end
+    Run.RenderStepped:Wait()
+    if active then return end
+    cam.CameraSubject=h
+    cam.CameraType=Enum.CameraType.Custom
+    cam.CFrame=CFrame.lookAt(root.Position+Vector3.new(0,6,13),root.Position+Vector3.new(0,1,-10))
 end
 local user=Players.LocalPlayer
 user.CharacterAdded:Connect(overview)

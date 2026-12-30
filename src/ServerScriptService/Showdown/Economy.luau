@@ -6,12 +6,21 @@ local studio=game:GetService("RunService"):IsStudio()
 local db
 db=game:GetService("DataStoreService"):GetDataStore(studio and "SlapCollection_Studio_v1" or "SlapCollection_v1")
 local rng=Random.new()
+local pending,ready,flushing={},{},{}
 local profiles,busy,last={},{},{}
 local Economy={}
 local function empty() return {cash=0,owned={},processed={}} end
 local function sync(p,d)
     if not p.Parent then return end
     p:SetAttribute("SaveError",nil)
+    d.strength=d.strength or 0
+    d.rebirths=d.rebirths or 0
+    d.processed=d.processed or {}
+    if not ready[p] then
+        ready[p]=true
+        p:SetAttribute("Strength",d.strength)
+        p:SetAttribute("Rebirths",d.rebirths)
+    end
     profiles[p]=d
     p:SetAttribute("Cash",d.cash)
     for key in d.owned do p:SetAttribute("Owns_"..key,true) end
@@ -28,12 +37,13 @@ local function loadPlayer(p)
 end
 Players.PlayerAdded:Connect(loadPlayer)
 for _,p in Players:GetPlayers() do task.spawn(loadPlayer,p) end
-Players.PlayerRemoving:Connect(function(p) profiles[p]=nil last[p]=nil end)
+
 
 local function commit(p,change)
     local id=game:GetService("HttpService"):GenerateGUID(false)
     local function apply(d)
         d=d or empty()
+        d.processed=d.processed or {}
         if table.find(d.processed,id) then return d end
         change(d)
         table.insert(d.processed,id)
@@ -103,7 +113,39 @@ function Economy.grant(p,items,amount,set)
     if overflow then return false,"Balance too large." end
     return true
 end
+function Economy.train(p,amount)
+    if not ready[p] then return end
+    pending[p]=(pending[p] or 0)+amount
+    p:SetAttribute("Strength",p:GetAttribute("Strength")+amount)
+end
+
+local function flush(p)
+    while flushing[p] do task.wait(.1) end
+    local amount=pending[p]
+    if not amount or amount==0 then return end
+    flushing[p]=true
+    pending[p]=0
+    local ok=transact(p,function(d) d.strength=(d.strength or 0)+amount end)
+    if not ok then
+        pending[p]+=amount
+        p:SetAttribute("SaveError",true)
+        warn("Strength save failed")
+    end
+    flushing[p]=nil
+end
+Players.PlayerRemoving:Connect(function(p)
+    ready[p]=nil
+    flush(p)
+    if (pending[p] or 0)>0 then flush(p) end
+    pending[p]=nil profiles[p]=nil last[p]=nil ready[p]=nil
+end)
+task.spawn(function()
+    while task.wait(30) do
+        for p in ready do task.spawn(flush,p) end
+    end
+end)
 game:BindToClose(function()
-    while next(busy) do task.wait(.1) end
+    for p in ready do ready[p]=nil task.spawn(flush,p) end
+    while next(busy) or next(flushing) do task.wait(.1) end
 end)
 return Economy

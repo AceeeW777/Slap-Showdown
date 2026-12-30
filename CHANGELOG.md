@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Academy Phase 1
+
+Saved unpublished Studio version 52 with a 15-stage reserved lane, three rotating rings, eight shared bags, server-owned Strength, touch and desktop controls, and profile persistence. Preserved version 50 for rollback.
+
 ### 2026-12-30 · Simulator kickoff
 
 Recorded the approved seven-phase plan, training rates, bag unlocks and Phase 1 acceptance checks. Design and planning only.

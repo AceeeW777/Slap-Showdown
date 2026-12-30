@@ -1,5 +1,13 @@
 # Development handoff
 
+## 2026-12-30 · Phase 1 academy
+
+Verified place 76374067063987 and universe 10796872547. Pre-edit Team Create version 50 is the full rollback point. ServerStorage.ArenaBeforeAcademy holds the original ten rings and island. Version 52 contains the unpublished [academy](Academy.jpg). The builder in assets/BuildAcademy.luau expects the pre-academy arena and creates ReplicatedStorage.Showdown.Train. Restore version 50 as a whole for the old layout and scripts.
+
+Isolated solo Studio checks measured 10 idle Strength in ten seconds, then 10 virtual touch hits and 30 total in ten seconds. A mouse hold registered two hits. The initial client repeat loop missed a hit. Moving the cadence to the server fixed the retest. Forged and distant requests produced no active gain. Respawning preserved one tick per second. A restart loaded 212 stored Strength, 321 cash and Aurora, followed by seven passive ticks. A separate legacy fixture without Strength or rebirth fields loaded zero rebirths, 426 cash and Solar, and began ticking from zero. Verified the normal store was restored.
+
+Coach Bonk started on each ring in sequence. Fixtures using cloned ring geometry, simulated participants and stubbed combat passed capacity, departure and reuse checks. Training fixtures covered shared use, cross-bag cadence, combat exclusion, all unlock boundaries, fractional rate, Iron +8 and Celestial +2048. Independent multiplayer sessions were excluded at producer request. Physical phone layout, network latency and storage outages remain unverified. Stages and future shop locations are reservations only.
+
 ## 2026-12-30 · Simulator kickoff
 
 The producer approved the [seven phases](TASKS.md#simulator-roadmap). Phase 1 design and acceptance criteria are ready. Matches currently assumes ten rings in allocation, rotation and pad polling. Codex should first verify the place and back up the current arena before building the academy. The new layout and Strength progression await Studio implementation and testing.

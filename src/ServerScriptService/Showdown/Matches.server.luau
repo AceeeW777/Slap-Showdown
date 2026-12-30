@@ -6,12 +6,13 @@ local input,feed=shared.Action,shared.Update
 local Rules=require(shared.Timing)
 local Fighters=require(script.Parent.Fighters)
 local rings=workspace.ShowdownArena.Rings
+local ringCount=#rings:GetChildren()
 local playing,busy={},{}
 local reserved={}
 local nextRing=1
 local function available()
-    for j=0,9 do
-        local i=(nextRing+j-1)%10+1
+    for j=0,ringCount-1 do
+        local i=(nextRing+j-1)%ringCount+1
         if not busy[i] and not reserved[i] then return i end
     end
 end
@@ -135,8 +136,10 @@ local function launch(index,a,b)
     local m={a=a,b=b}
     m.index=index
     m.ring=rings["Ring"..index]
-    nextRing=index%10+1
+    nextRing=index%ringCount+1
     busy[index]=true
+    a:SetAttribute("InMatch",true)
+    if b then b:SetAttribute("InMatch",true) end
     playing[m.a]=m
     if m.b then playing[m.b]=m end
     task.spawn(function()
@@ -151,6 +154,8 @@ local function launch(index,a,b)
         station(m.a,-3,false)
         station(m.b,3,false)
         announce(m,"Lobby")
+        a:SetAttribute("InMatch",false)
+        if b then b:SetAttribute("InMatch",false) end
         busy[index]=nil
         playing[m.a]=nil
         if m.b then playing[m.b]=nil end
@@ -187,7 +192,7 @@ local function check(index)
 end
 task.spawn(function()
     while true do
-        for i=1,10 do check(i) end
+        for i=1,ringCount do check(i) end
         task.wait(.12)
     end
 end)
