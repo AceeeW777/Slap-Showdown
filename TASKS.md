@@ -62,3 +62,8 @@ Approved by the Executive Producer on 2026-12-30. Codex can start the [3D mitten
 - [ ] Check final orientation in motion, mobile controls and remaining checks above.
 
 - [x] Prepare original Peppermint GLB for import.
+
+## 2026-12-30 · Legendary walking trails
+
+- [x] Exercise all ten gloves in shortened practice matches, including Cosmic Snap, and check Legendary-only walking trails.
+- [ ] Review full-length PvP animation and trail visibility from another client.

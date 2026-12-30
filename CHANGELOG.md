@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Walking trails
+
+Added movement trails to Aurora and Solar Flare. Tested the roster in solo Studio. Unpublished.
+
 ### 2026-12-30 · Roster prototype
 
 Shared the 3D models between inventory and combat. Added server-selected Aurora ribbons and Solar Flare rays and ring. Studio only.

@@ -76,3 +76,7 @@ A scrolling reel reveals the glove. Duplicates refund half the crate price.
 ## Persistence
 
 Cash and item ownership, including the free Peppermint claim, persist across sessions. Studio uses SlapCollection_Studio_v1 and requires API access. Live servers retain SlapCollection_v1. Equipment selection is session-specific. Participating players earn rewards at knockout before the finisher plays.
+
+## 2026-12-30 · Legendary walking trails
+
+Only Legendary crate gloves leave a short walking trail. Aurora fades from mint to violet and Solar Flare from yellow to orange. Trails stop at idle and clear when anchored. Swing effects remain separate.

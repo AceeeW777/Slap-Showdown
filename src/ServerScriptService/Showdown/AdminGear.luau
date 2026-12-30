@@ -14,6 +14,50 @@ local function clearSkin(p)
     if prev then p:SetAttribute("Gear_"..prev,false) end
     p:SetAttribute("Skin",nil)
 end
+local function walkingTrail(model,skin,ch)
+    if skin[3]~="Legendary" then return end
+    local palm=model:FindFirstChild("Palm")
+    local hum=ch:FindFirstChildOfClass("Humanoid")
+    local root=ch:FindFirstChild("HumanoidRootPart")
+    if not palm or not hum or not root then return end
+    local function edge(y)
+        local a=Instance.new("Attachment",palm)
+        a.Position=Vector3.new(0,palm.Size.Y*y,0)
+        return a
+    end
+    local trail=Instance.new("Trail")
+    trail.Name="LegendaryWalk"
+    trail.Enabled=false
+    trail.Attachment0=edge(.19)
+    trail.Attachment1=edge(-.19)
+    trail.Color=ColorSequence.new(Color3.fromHex(skin[6]),Color3.fromHex(skin[5]))
+    trail.WidthScale=NumberSequence.new(1,0)
+    trail.Transparency=NumberSequence.new(.24,1)
+    trail.Lifetime=.24
+    trail.MinLength=.06
+    trail.MaxLength=4
+    trail.FaceCamera=true
+    trail.LightEmission=.72
+    trail.Parent=palm
+    local function move(speed)
+        trail.Enabled=speed>1 and not root.Anchored and hum.Health>0
+            and hum:GetState()==Enum.HumanoidStateType.Running
+    end
+    local running=hum.Running:Connect(move)
+    local state=hum.StateChanged:Connect(function() move(0) end)
+    local lock=root:GetPropertyChangedSignal("Anchored"):Connect(function()
+        move(0)
+        trail:Clear()
+    end)
+    model.Destroying:Connect(function()
+        running:Disconnect()
+        state:Disconnect()
+        lock:Disconnect()
+    end)
+    local velocity=root.AssemblyLinearVelocity
+    move(Vector3.new(velocity.X,0,velocity.Z).Magnitude)
+end
+
 local function glove(p)
     local ch=p.Character
     if not ch then return end
@@ -26,7 +70,13 @@ local function glove(p)
         local side=p:GetAttribute("BlueCorner") and "Left" or "Right"
         local hand=ch:FindFirstChild(side.."Hand") or ch:FindFirstChild(side.." Arm")
         if not hand then return end
-        if skin and build(skin[1],side,hand) then return end
+        if skin then
+            local model=build(skin[1],side,hand)
+            if model then
+                walkingTrail(model,skin,ch)
+                return
+            end
+        end
         local m=Instance.new("Model",ch) m.Name="Peppermint"
         local function part(y,z,w,h,d,c,round)
             local a=Instance.new("Part")
