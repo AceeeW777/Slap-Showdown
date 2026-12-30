@@ -123,49 +123,74 @@ local function burst(target,damage,quality,peppermint,blocked,signature)
     local x,y=point.X/cam.ViewportSize.X,point.Y/cam.ViewportSize.Y-.08
     local text=box(fight,"Damage",x,y,.18,.13,nil,"−"..damage,45)
     text.TextColor3=C(gold)
+    text.ZIndex=5
     local stroke=Instance.new("UIStroke",text) stroke.Thickness=2
     Tween:Create(text,TweenInfo.new(.85),{Position=UDim2.fromScale(x,y-.2),TextTransparency=1}):Play()
     Tween:Create(stroke,TweenInfo.new(.85),{Transparency=1}):Play()
     game.Debris:AddItem(text,.86)
-    local power=(quality=="Perfect" and 1 or quality=="Good" and .78 or .55)*(blocked and .72 or 1)
-    if signature=="Solar" or signature=="Aurora" then
+    local power=(quality=="Perfect" and 1 or quality=="Good" and .88 or .72)*(blocked and .82 or 1)
+    if signature=="Solar" or signature=="Aurora" or signature=="Nova" then
         local fx=Instance.new("Frame")
         fx.Name=signature.."Impact"
         fx.AnchorPoint=Vector2.new(.5,.5)
         fx.BackgroundTransparency=1
         fx.Position=UDim2.fromScale(x,y+.08)
-        local diameter=math.clamp(cam.ViewportSize.Y*.32,76,244)*power
+        local diameter=math.clamp(cam.ViewportSize.Y*.43,110,340)*power
         fx.Size=UDim2.fromOffset(diameter,diameter)
         fx.Parent=fight
-        game.Debris:AddItem(fx,.58)
+        game.Debris:AddItem(fx,1.22)
         local function fade(v,t,pos)
-            Tween:Create(v,TweenInfo.new(t),{Position=pos,BackgroundTransparency=1}):Play()
+            Tween:Create(v,TweenInfo.new(t,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{Position=pos}):Play()
+            Tween:Create(v,TweenInfo.new(.45,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,0,false,.32),{BackgroundTransparency=1}):Play()
         end
-        if signature=="Solar" then
+        if signature=="Nova" then
+            local gems={"FF4662","FFC636","54FFB0","42DBFF","9865FF","FF71EA"}
+            for i=1,2 do
+                local orbit=box(fx,"Orbit",.5,.5,.26,.09,"FFFFFF")
+                orbit.BackgroundTransparency=1
+                orbit.Rotation=i==1 and 24 or -24
+                Instance.new("UICorner",orbit).CornerRadius=UDim.new(1,0)
+                local border=Instance.new("UIStroke",orbit)
+                border.Color=C(i==1 and "F7D886" or "BD86FF")
+                border.Thickness=3
+                Tween:Create(orbit,TweenInfo.new(.95),{Rotation=orbit.Rotation+150,Size=UDim2.fromScale(1,.36)}):Play()
+                Tween:Create(border,TweenInfo.new(.5,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,0,false,.45),{Transparency=1}):Play()
+            end
+            for i,color in gems do
+                local a=i*math.pi/3
+                local gem=box(fx,"Star",.5,.5,.072,.072,color)
+                gem.Rotation=45
+                local outline=Instance.new("UIStroke",gem)
+                outline.Color=C("FFF2D3")
+                outline.Thickness=1.5
+                Tween:Create(outline,TweenInfo.new(.45,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,0,false,.32),{Transparency=1}):Play()
+                fade(gem,.85,UDim2.fromScale(.5+.47*math.cos(a),.5+.47*math.sin(a)))
+            end
+        elseif signature=="Solar" then
             local ring=box(fx,"Halo",.5,.5,.08,.08,"FFB428")
             ring.BackgroundTransparency=1
             Instance.new("UICorner",ring).CornerRadius=UDim.new(1,0)
             local line=Instance.new("UIStroke",ring)
-            line.Thickness=3*power line.Color=C("FFE065")
-            Tween:Create(ring,TweenInfo.new(.35),{Size=UDim2.fromScale(.85,.85)}):Play()
-            Tween:Create(line,TweenInfo.new(.35),{Transparency=1}):Play()
+            line.Thickness=6*power line.Color=C("FFE065")
+            Tween:Create(ring,TweenInfo.new(.85),{Size=UDim2.fromScale(.93,.93)}):Play()
+            Tween:Create(line,TweenInfo.new(.5,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,0,false,.4),{Transparency=1}):Play()
             for j=1,10 do
                 local a=math.pi*j/5
                 local ray=box(fx,"Ray",.5,.5,.19,.035,"FF8725")
                 ray.Rotation=math.deg(a)
-                fade(ray,.32,UDim2.fromScale(.5+.55*math.cos(a),.5+.55*math.sin(a)))
+                fade(ray,.8,UDim2.fromScale(.5+.55*math.cos(a),.5+.55*math.sin(a)))
             end
         else
             for side=-1,1,2 do
                 for j=1,12 do
-                    task.delay(j*.018,function()
+                    task.delay(j*.032,function()
                         if not fx.Parent or not fight.Visible then return end
                         local t=j/12
                         local u=.5+side*.24*math.sin(t*5)
                         local v=.54-.65*t
                         local strip=box(fx,"Ribbon",u,v,.055,.135,side==1 and "68FFCC" or "C882FF")
                         strip.Rotation=math.deg(math.atan(side*1.85*math.cos(t*5)))
-                        Tween:Create(strip,TweenInfo.new(.28),{Size=UDim2.fromScale(.014,.014),Position=UDim2.fromScale(u+side*.05,v-.1),BackgroundTransparency=1}):Play()
+                        Tween:Create(strip,TweenInfo.new(.73,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{Size=UDim2.fromScale(.014,.014),Position=UDim2.fromScale(u+side*.05,v-.1),BackgroundTransparency=1}):Play()
                     end)
                 end
             end
@@ -178,8 +203,9 @@ local function burst(target,damage,quality,peppermint,blocked,signature)
         local a=2*math.pi*j/count
         local spark=box(fight,"Spark",x,y,.027,.012,j%2==0 and (peppermint and "FF3556" or gold) or white)
         spark.Rotation=math.deg(a)
-        Tween:Create(spark,TweenInfo.new(.33),{Position=UDim2.fromScale(x+.115*math.cos(a),y+.18*math.sin(a)),BackgroundTransparency=1}):Play()
-        game.Debris:AddItem(spark,.35)
+        Tween:Create(spark,TweenInfo.new(.65),{Position=UDim2.fromScale(x+.14*math.cos(a),y+.21*math.sin(a))}):Play()
+        Tween:Create(spark,TweenInfo.new(.42,Enum.EasingStyle.Linear,Enum.EasingDirection.Out,0,false,.2),{BackgroundTransparency=1}):Play()
+        game.Debris:AddItem(spark,.68)
     end
 end
 local function strike()
@@ -389,6 +415,11 @@ shared.Motion.OnClientEvent:Connect(function(ch,side,damage,recoil,grade)
         if ch:FindFirstChild("Peppermint") and ch.Peppermint:FindFirstChild("PeppermintPrototype") then
             trail.Color=ColorSequence.new(C("FF244B"),C("FFF1DB"))
             trail.Lifetime=.11
+        end
+        local wake=ch:FindFirstChild("LegendaryWalk",true)
+        if wake and wake:IsA("Trail") then
+            trail.Color=wake.Color
+            trail.Lifetime=.31
         end
         trail.Transparency=NumberSequence.new(.12,1)
         trail.Enabled=false trail.Parent=hand game.Debris:AddItem(trail,1.25)

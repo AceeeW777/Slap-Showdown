@@ -55,3 +55,7 @@ Prepared assets/Peppermint/Peppermint.glb, a single mesh with 8,952 triangles. C
 ## 2026-12-30 · Legendary walking trails
 
 Solo Studio ran ten shortened Coach Bonk matches through Equip and Practice. Temporary ownership attributes, first attack, one HP bot and disabled payouts. Each registered one moving attack hand, active strike trail, recoil event and impact. Aurora and Solar each produced one signature. Nova with Cosmic Snap produced one snap, a temporary thumb weld and 28 dust emitters. No dust remained in the lobby. Sustained movement of 16.5 and 15.6 studs activated Aurora and Solar trails, both off at idle. Eight other gloves had no walking trail. Verified original Matches source restored. Independent clients, phone performance and visual pose quality still need review.
+
+## 2026-12-30 · Extended glove effects
+
+Sustained walking enabled both trail and particles for Aurora, Solar and Nova. All three stopped at idle. Nitro had neither. In solo Studio, injected Perfect events had visible elements at 0.55 seconds and cleared around 1.22 seconds. Three shortened practice matches with payouts off registered swings, recoil and hits. Cosmic Snap fired once with thumb motion and 28 dust emitters. The practice counter tracked only Aurora and Solar bursts. Nova signature selection and display were tested separately. Normal Matches source restored. Phone and independent client checks pending.

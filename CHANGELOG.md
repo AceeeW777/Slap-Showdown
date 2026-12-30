@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Extended glove effects
+
+Lengthened walking and strike trails for Aurora, Solar Flare and Cosmic Gauntlet. Added themed particles, a cosmic orbit impact and slower hit fades. Studio only.
+
 ### 2026-12-30 · Walking trails
 
 Added movement trails to Aurora and Solar Flare. Tested the roster in solo Studio. Unpublished.

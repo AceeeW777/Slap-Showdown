@@ -67,3 +67,7 @@ Approved by the Executive Producer on 2026-12-30. Codex can start the [3D mitten
 
 - [x] Exercise all ten gloves in shortened practice matches, including Cosmic Snap, and check Legendary-only walking trails.
 - [ ] Review full-length PvP animation and trail visibility from another client.
+
+## 2026-12-30 · Extended glove effects
+
+- [x] Lengthen trails and impacts, add themed particles and extend effects to Cosmic Gauntlet. Test in solo Studio.

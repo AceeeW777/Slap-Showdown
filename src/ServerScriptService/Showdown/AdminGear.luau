@@ -14,8 +14,18 @@ local function clearSkin(p)
     if prev then p:SetAttribute("Gear_"..prev,false) end
     p:SetAttribute("Skin",nil)
 end
-local function walkingTrail(model,skin,ch)
-    if skin[3]~="Legendary" then return end
+local palettes={
+    Aurora={"CDFFF1","32FFB0","00DBFF","6960FF","F384FF"},
+    Solar={"FFFFCD","FFDC34","FF8921","FF4122","D01557"},
+    Nova={"FFF4AB","FF4979","AD50FF","3887FF","39FFDB"},
+}
+local function walkingTrail(model,id,ch)
+    local colors=palettes[id]
+    if not colors then return end
+    local keys={}
+    for i,hex in colors do
+        keys[i]=ColorSequenceKeypoint.new((i-1)/(#colors-1),Color3.fromHex(hex))
+    end
     local palm=model:FindFirstChild("Palm")
     local hum=ch:FindFirstChildOfClass("Humanoid")
     local root=ch:FindFirstChild("HumanoidRootPart")
@@ -28,26 +38,50 @@ local function walkingTrail(model,skin,ch)
     local trail=Instance.new("Trail")
     trail.Name="LegendaryWalk"
     trail.Enabled=false
-    trail.Attachment0=edge(.19)
-    trail.Attachment1=edge(-.19)
-    trail.Color=ColorSequence.new(Color3.fromHex(skin[6]),Color3.fromHex(skin[5]))
-    trail.WidthScale=NumberSequence.new(1,0)
-    trail.Transparency=NumberSequence.new(.24,1)
-    trail.Lifetime=.24
+    trail.Attachment0=edge(.32)
+    trail.Attachment1=edge(-.32)
+    trail.Color=ColorSequence.new(keys)
+    trail.WidthScale=NumberSequence.new(1,.06)
+    trail.Transparency=NumberSequence.new({
+        NumberSequenceKeypoint.new(0,.08),NumberSequenceKeypoint.new(.65,.32),NumberSequenceKeypoint.new(1,1)
+    })
+    trail.Lifetime=.68
     trail.MinLength=.06
-    trail.MaxLength=4
+    trail.MaxLength=11
     trail.FaceCamera=true
-    trail.LightEmission=.72
+    trail.LightEmission=.74
     trail.Parent=palm
+    local sparks=Instance.new("ParticleEmitter")
+    sparks.Name=id.."Wake"
+    sparks.Enabled=false
+    sparks.Texture="rbxasset://textures/particles/sparkles_main.dds"
+    sparks.Color=trail.Color
+    sparks.LightEmission=.9
+    sparks.Rate=id=="Nova" and 22 or 16
+    sparks.Lifetime=NumberRange.new(.42,.78)
+    sparks.Speed=NumberRange.new(.6,id=="Solar" and 4 or 2)
+    sparks.SpreadAngle=Vector2.new(90,90)
+    sparks.Size=NumberSequence.new(id=="Nova" and .52 or .36,0)
+    sparks.RotSpeed=NumberRange.new(-110,110)
+    sparks.Acceleration=V(0,id=="Solar" and 7 or 2,0)
+    if id=="Aurora" then
+        sparks.Squash=NumberSequence.new(-.75)
+    elseif id=="Solar" then
+        sparks.Orientation=Enum.ParticleOrientation.VelocityParallel
+        sparks.Squash=NumberSequence.new(-.45)
+    end
+    sparks.Parent=palm
     local function move(speed)
         trail.Enabled=speed>1 and not root.Anchored and hum.Health>0
             and hum:GetState()==Enum.HumanoidStateType.Running
+        sparks.Enabled=trail.Enabled
     end
     local running=hum.Running:Connect(move)
     local state=hum.StateChanged:Connect(function() move(0) end)
     local lock=root:GetPropertyChangedSignal("Anchored"):Connect(function()
         move(0)
         trail:Clear()
+        sparks:Clear()
     end)
     model.Destroying:Connect(function()
         running:Disconnect()
@@ -73,7 +107,7 @@ local function glove(p)
         if skin then
             local model=build(skin[1],side,hand)
             if model then
-                walkingTrail(model,skin,ch)
+                if skin[3]=="Legendary" then walkingTrail(model,skin[1],ch) end
                 return
             end
         end
@@ -127,10 +161,11 @@ local function glove(p)
     local side=p:GetAttribute("BlueCorner") and "Left" or "Right"
     local hand=ch:FindFirstChild(side.."Hand") or ch:FindFirstChild(side.." Arm")
     if not hand then return end
-    build("Nova",side,hand)
+    walkingTrail(build("Nova",side,hand),"Nova",ch)
 end
 function Gear.signature(p)
     if not p or not p.Character then return nil end
+    if Gear.has(p,"Nova") and p.Character:FindFirstChild("Cosmic Gauntlet") then return "Nova" end
     local skin=skins[p:GetAttribute("Skin")]
     local m=p.Character:FindFirstChild("Peppermint")
     if m and skin and skin[3]=="Legendary" and m:GetAttribute("Design")==skin[1] then return skin[1] end

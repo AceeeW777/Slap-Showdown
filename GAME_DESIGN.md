@@ -79,4 +79,4 @@ Cash and item ownership, including the free Peppermint claim, persist across ses
 
 ## 2026-12-30 · Legendary walking trails
 
-Only Legendary crate gloves leave a short walking trail. Aurora fades from mint to violet and Solar Flare from yellow to orange. Trails stop at idle and clear when anchored. Swing effects remain separate.
+Aurora, Solar Flare and Cosmic Gauntlet leave five-color trails for up to 0.68 seconds or 11 studs. Cosmic Gauntlet is an explicit special item exception. Trails stop at idle and clear on anchoring. Their swings inherit the palette. Confirmed hits produce rising ribbons, a sunburst or crossing orbits with six colored stars respectively. Shared sparks fade over 0.62 seconds. Misses produce no contact effect.
