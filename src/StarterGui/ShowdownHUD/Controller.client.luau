@@ -118,7 +118,7 @@ local function hp(values)
         Tween:Create(bars[i],TweenInfo.new(.18),{Size=UDim2.fromScale(v/100,1)}):Play()
     end
 end
-local function burst(target,damage)
+local function burst(target,damage,quality,peppermint,blocked)
     local point=cam:WorldToViewportPoint(origin*Vector3.new(target==1 and -2 or 2,8.8,0))
     local x,y=point.X/cam.ViewportSize.X,point.Y/cam.ViewportSize.Y-.08
     local text=box(fight,"Damage",x,y,.18,.13,nil,"−"..damage,45)
@@ -127,9 +127,11 @@ local function burst(target,damage)
     Tween:Create(text,TweenInfo.new(.85),{Position=UDim2.fromScale(x,y-.2),TextTransparency=1}):Play()
     Tween:Create(stroke,TweenInfo.new(.85),{Transparency=1}):Play()
     game.Debris:AddItem(text,.86)
-    for j=1,14 do
-        local a=math.pi*j/7
-        local spark=box(fight,"Spark",x,y,.027,.012,j%2==0 and gold or white)
+    local count=peppermint and (quality=="Perfect" and 18 or quality=="Good" and 12 or 7) or 14
+    if peppermint and blocked then count=math.ceil(count*.65) end
+    for j=1,count do
+        local a=2*math.pi*j/count
+        local spark=box(fight,"Spark",x,y,.027,.012,j%2==0 and (peppermint and "FF3556" or gold) or white)
         spark.Rotation=math.deg(a)
         Tween:Create(spark,TweenInfo.new(.33),{Position=UDim2.fromScale(x+.115*math.cos(a),y+.18*math.sin(a)),BackgroundTransparency=1}):Play()
         game.Debris:AddItem(spark,.35)
@@ -253,7 +255,7 @@ feed.OnClientEvent:Connect(function(event,a,b,c,d,e,yellowStart,greenStart,width
 
             local equippedSound=greenStart -- Impact payload: attacker sound key
             sounds.Hit.Volume=equippedSound and .12 or .63
-            shake=b*.009 burst(c,b) play("Hit",1.5-b*.022)
+            shake=b*.009 burst(c,b,a,width,yellowStart>0) play("Hit",1.5-b*.022)
         end
     elseif event=="CosmicSnap" then
         turn=nil panel.Visible=false timer.Text="KO"
@@ -339,6 +341,10 @@ shared.Motion.OnClientEvent:Connect(function(ch,side,damage,recoil,grade)
         trail.Attachment0=point(.35) trail.Attachment1=point(-.48)
         trail.Lifetime=.15 trail.FaceCamera=true trail.LightEmission=1
         trail.Color=ColorSequence.new(Color3.new(1,1,1),C(side<0 and red or blue))
+        if ch:FindFirstChild("Peppermint") and ch.Peppermint:FindFirstChild("PeppermintPrototype") then
+            trail.Color=ColorSequence.new(C("FF244B"),C("FFF1DB"))
+            trail.Lifetime=.11
+        end
         trail.Transparency=NumberSequence.new(.12,1)
         trail.Enabled=false trail.Parent=hand game.Debris:AddItem(trail,1.25)
     end

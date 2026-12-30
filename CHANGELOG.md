@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Peppermint prototype
+
+Added a local mitten, shared inventory and shop viewport, candy trail and graded impact sparks in Studio. Unpublished.
+
 ### 2026-12-30 · Peppermint approval
 
 The Executive Producer approved Studio implementation and testing of the Peppermint mesh, inventory preview and slap effects. Documentation only.

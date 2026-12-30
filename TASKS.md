@@ -35,3 +35,8 @@ Approved by the Executive Producer on 2026-12-30. Codex can start the [3D mitten
 - [ ] In InventoryView, use a ViewportFrame with its own camera. Verify mouse and touch rotation, scrolling, tab switching, equip and respawn. Check a small phone layout for clipping and accidental taps. Confirm the preview matches the equipped glove and the shop still shows prices and ownership. Test a single purchase with isolated data and trace requests for [SS-004](BUGS.md#phase-2-findings).
 - [ ] In Controller, reuse the existing trail and particle effects. Compare weak, good, perfect, defended and missed attacks on both clients. Check one burst per confirmed hit, no spillover into a second ring and cleanup on knockout, departure and rematch. Preserve server timing, damage, permissions and rewards.
 - [ ] Capture inventory and impact footage on desktop and phone. Record frame times before and after with two active rings. Report asset IDs, test results and gaps in [PROGRESS.md](PROGRESS.md). Get producer approval before expanding to other gloves.
+
+### Peppermint verification notes
+
+- [x] Local geometry, both weld targets, missing template fallback, desktop mouse rotation and Equip.
+- [ ] Replace local union with approved import and verify stripe contrast, motion, mobile controls and all outstanding checks above.

@@ -33,3 +33,7 @@ All 13 source files matched Studio editor text at place version 33. The fresh 12
 ## 2026-12-30 · Phase 2
 
 An isolated Studio profile restored 373 cash and five unlocks across a server restart. Two simulated rings exercised pad matching, input rejection, knockout, disconnect and reuse of capacity. Confirmed saved payouts of 150 and 60, with no forfeit payout. Mock players could not receive real reward notifications. Final solo startup loaded a separate empty Studio profile without console errors. Test module removed. The phase 1 place backup predates these edits.
+
+## 2026-12-30 · Peppermint Studio prototype
+
+Local fabric union built with assets/Peppermint/BuildPrototype.luau. No cloud asset ID. Permanent upload approved, awaiting a Studio upload directory. Verified both hand welds, four-part fallback, desktop viewport camera, mouse rotation and Equip in solo Studio. Pocket stripes have low contrast. Hit feedback now scales the existing spark burst by grade and defense. No two-client or phone footage, performance comparison or isolated purchase trace yet. No publication.

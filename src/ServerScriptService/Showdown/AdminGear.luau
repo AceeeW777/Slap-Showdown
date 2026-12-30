@@ -51,6 +51,20 @@ local function glove(p)
             end
             return
         end
+        local template=shared:FindFirstChild("PeppermintPrototype")
+        if template and template:IsA("BasePart") then
+            local a=template:Clone()
+            local scale=math.clamp(hand.Size.X,.85,1.18)
+            a.Size*=scale
+            a.PivotOffset=CFrame.new(a.PivotOffset.Position*scale)*a.PivotOffset.Rotation
+            a:PivotTo(hand.CFrame*CF(0,hand.Size.Y>1 and -.72 or 0,0))
+            a.Anchored=false a.Massless=true
+            a.CanTouch=false a.CanCollide=false a.CanQuery=false
+            local weld=Instance.new("WeldConstraint",a)
+            weld.Part0=hand weld.Part1=a
+            a.Parent=m
+            return
+        end
         part(-.2,0,1.52,1.52,1.52,"D41538",true)
         part(-.13,-.63,.68,.68,.68,"EF2443",true)
         part(.39,0,1.35,.43,1.37,"FFF7EB")

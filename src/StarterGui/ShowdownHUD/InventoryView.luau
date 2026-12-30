@@ -31,7 +31,7 @@ return function(gui,owner,shared)
     block(shop,"Inside",22,13,8,8,"14674F",3)
     block(shop,"Bag",15,17,22,17,white,4)
     local shopping=false
-    local mitten={"Mitten","Peppermint","A holiday mitten with a striped cuff.","492338","FF395A"}
+    local mitten={"Mitten","Peppermint","Owned • Drag to rotate","492338","FF395A"}
     local bag=block(gui,"Inventory",0,0,1,1,"030817",nil,true)
     bag.Size=UDim2.fromScale(1,1) bag.BackgroundTransparency=.28 bag.ZIndex=20 bag.Visible=false
     gui.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
@@ -149,6 +149,46 @@ return function(gui,owner,shared)
         for _,it in crate.items do if it[1]==id then sequence[25]=it end end
         roll={start=os.clock(),items=sequence}
     end
+    local function preview(parent,x,y,size)
+        local template=shared:FindFirstChild("PeppermintPrototype")
+        if not template or not template:IsA("BasePart") then return false end
+        local view=Instance.new("ViewportFrame")
+        view.Name="PeppermintPreview"
+        view.Size=UDim2.fromOffset(size,size)
+        view.Position=UDim2.fromOffset(x-size/2,y-size/2)
+        view.BackgroundTransparency=1
+        view.Ambient=Color3.fromRGB(175,170,183)
+        view.LightDirection=Vector3.new(-1,-1,-1)
+        view.Active=true
+        local camera=Instance.new("Camera",view)
+        camera.FieldOfView=35
+        camera.CFrame=CFrame.new(0,0,3.75)
+        view.CurrentCamera=camera
+        local glove=template:Clone()
+        glove.Parent=view
+        local yaw=1.15
+        local function rotate()
+            glove:PivotTo(CFrame.Angles(0,yaw,0)*CFrame.Angles(0,0,math.pi))
+        end
+        rotate()
+        local input=game:GetService("UserInputService")
+        local drag,previous
+        view.InputBegan:Connect(function(i)
+            if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then
+                drag=i previous=i.Position.X
+            end
+        end)
+        local move=input.InputChanged:Connect(function(i)
+            if drag and (i==drag or (drag.UserInputType==Enum.UserInputType.MouseButton1 and i.UserInputType==Enum.UserInputType.MouseMovement)) then
+                yaw+=(i.Position.X-previous)*4/math.max(1,view.AbsoluteSize.X)
+                previous=i.Position.X rotate()
+            end
+        end)
+        local stop=input.InputEnded:Connect(function(i) if i==drag then drag=nil end end)
+        view.Destroying:Connect(function() move:Disconnect() stop:Disconnect() end)
+        view.Parent=parent
+        return true
+    end
     local function icon(row,item)
         local tile=block(row,"Artwork",12,12,78,78,item[4],14)
         local c=item[5]
@@ -157,6 +197,7 @@ return function(gui,owner,shared)
         end
         if item[6] then gloveArt(tile,39,39,.78,item[5],item[6])
         elseif item[1]=="Mitten" then
+            if preview(tile,39,39,78) then return end
             mark(22,12,37,46,c,0,16) mark(12,30,18,23,c,-35,9)
             mark(21,51,40,15,white) mark(21,56,40,5,item[6] or "14B47E")
         elseif item[1]=="Nova" then
@@ -291,7 +332,7 @@ return function(gui,owner,shared)
                 line.Rotation=25 line.BackgroundTransparency=.79
             end
             if crate then crateArt(hero,center,compact and 85 or 96,compact and 1.40 or 1.72,accent,base,"0"..choice)
-            else gloveArt(hero,center,compact and 85 or 111,1.45,"E82745","36EEAD") end
+            elseif not preview(hero,center,compact and 85 or 99,compact and 142 or 152) then gloveArt(hero,center,compact and 85 or 111,1.45,"E82745","36EEAD") end
             local tx=compact and 171 or 0
             label(hero,"Series",crate and "SERIES  0"..choice or "WINTER",tx,compact and 42 or 180,left-tx,19,12,accent,true,true)
             label(hero,"Name",crate and crate.name.." Crate" or "Peppermint",tx,compact and 67 or 201,left-tx,31,compact and 18 or 24,white,true,true)

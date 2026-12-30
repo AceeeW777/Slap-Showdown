@@ -94,7 +94,7 @@ local function play(m)
         m.hp[other]=math.max(0,m.hp[other]-damage)
         display(m,string.upper(result).."   •   "..damage)
         local soundKey=damage>0 and Gear.has(actor,"Fahh") and "Fahh" or nil
-        announce(m,"Impact",result,damage,other,m.hp,grade,saved,soundKey)
+        announce(m,"Impact",result,damage,other,m.hp,grade,saved,soundKey,actor and actor:GetAttribute("Gear_Mitten")==true)
         if soundKey then
             shared.SlapSound:FireAllClients(soundKey,m.ring:GetAttribute("RingFrame").Position,m.a,m.b)
         end
