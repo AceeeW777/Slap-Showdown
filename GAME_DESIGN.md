@@ -33,6 +33,19 @@ Selecting a glove shows a rotatable 3D preview. Use the same model and colors fo
 
 During the swing, a short trail follows the hand. At confirmed contact, a brief burst marks the impact. Scale the burst with attack quality and reserve the strongest effect for perfect timing. A miss has no contact burst. Keep the glove, damage number and defense feedback visible through the effect.
 
+## Glove design standard
+
+Use the imported Peppermint mitten as the quality reference for every new or redesigned glove. Give each glove its own silhouette, materials and detailing. Match Peppermint’s padded volume, distinct thumb, fitted cuff and readable shape at match distance. Use the same 3D asset for combat and the rotatable inventory preview. Check both wrists through the full swing.
+
+Every Legendary or higher glove gets a unique impact animation recognizable by shape and motion even without color. Common through Epic use the shared hit effect. Use the equipped glove’s assigned tier. Special items need an explicit qualifying tier.
+
+| Glove | Proposed signature on confirmed contact |
+| --- | --- |
+| Aurora | Two mint and violet ribbons curl upward from the contact point and dissolve into pinpricks of light. |
+| Solar Flare | A gold ring expands once as short orange rays shoot outward and fade. |
+
+Replace the shared spark burst for that hit. Keep attack grade and defense readable through burst intensity. Misses produce no impact. Preserve equipped sounds, timing, damage and rewards. Keep the effect local to the strike and clear of the HUD.
+
 ## Economy
 
 Rewards are 150 cash for a PvP win and 60 for a loss, or 75 and 30 in practice. Participation is required. Forfeits pay nothing.

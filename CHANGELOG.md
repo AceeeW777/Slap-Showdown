@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-30 · Glove design standard
+
+Adopted Peppermint as the visual reference and specified unique hit effects for Legendary and higher tiers. Documentation only.
+
 ### 2026-12-30 · Peppermint mesh
 
 Uploaded the approved Peppermint model and fitted its mesh in Studio. Retained the previous union as backup. Game unpublished.

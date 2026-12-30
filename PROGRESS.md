@@ -1,5 +1,9 @@
 # Development handoff
 
+## 2026-12-30 · Glove standard
+
+The producer selected the imported Peppermint design as the reference for future gloves. Crates lists Aurora and Solar Flare as Legendary. Codex can start the [signature impact prototypes](TASKS.md#glove-design-standard). Phone performance and effect readability remain untested. Peppermint’s final orientation check is still open.
+
 ## 2026-12-30 · Glove design handoff
 
 The Executive Producer approved the [Peppermint prototype](TASKS.md#peppermint-prototype). Codex can begin by checking the mesh fit on both fighters, then implement the inventory preview and slap effects. Visual fit and performance remain untested.

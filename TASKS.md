@@ -1,5 +1,11 @@
 # Slap Showdown backlog
 
+## Glove design standard
+
+- [ ] Codex · For each new or redesigned glove, compare it with Peppermint in the preview and on both hands during idle, swing and recovery. Check mobile readability, clipping and fallback behavior against the [design standard](GAME_DESIGN.md#glove-design-standard).
+- [ ] Codex · Prototype Aurora and Solar Flare first. Use the server-confirmed equipped glove and hit result. Verify one signature per hit on both clients, shared effects for lower tiers or missing assets, and no burst on a miss.
+- [ ] Compare both effects in grayscale and at low graphics quality. Check defended and perfect hits, two simultaneous rings, cleanup after rematches and phone frame times against the shared burst. Record footage and results in [PROGRESS.md](PROGRESS.md).
+
 ## Setup
 
 - [x] Create six local team documents and configure origin.
