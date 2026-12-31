@@ -2,6 +2,10 @@
 
 ## Approved simulator direction
 
+### 2026-12-31 · Blue gym and glove gallery
+
+The front row displays Starter, Thunder Palm, Inferno Fist, Frostbite and Elastic Hand. The raised row displays Gravity Breaker, Solar Emperor, Meteor Palm, Timebreaker and Celestial Gauntlet. Inspect opens the matching preview. Purchases require confirmation. Starter switches to the free 1× default. The full catalog still includes Nightfall and Void Crusher.
+
 ### 2026-12-31 · Phase 4.5 academy HUD
 
 Shop opens cash crates. Gloves opens the Wins catalog. Settings toggles compact mode. Progress moves above the phone jump area and training displays total gain with a jump hint.
@@ -10,7 +14,7 @@ The producer approved a seven-phase transition on 2026-12-30. The [roadmap](TASK
 
 ### Phase 1 training academy
 
-Training columns sit at X −17 and −31. Enter an unlocked circle to face the bag and lock into range. Each server hit drives the avatar’s shoulder and bag recoil. Jump or tap Jump to Exit to land outside the circle. Combat and death end training.
+Training columns sit at X −44.8 and −17.2 around an 11-stud marked aisle. Basic starts on the left. Tiers advance across each pair toward the back. Enter an unlocked circle to face the bag and lock into range. Each server hit drives the avatar’s shoulder and bag recoil. Jump or tap Jump to Exit to land outside the circle. Combat and death end training.
 
 Spawn facing a long, continuous challenge path. Reserve 15 numbered opponent positions with wider arenas at 5, 10 and 15. Place Basic within a few steps on the left, followed by the seven advanced bags. Put three PvP rings on the right, clear of through traffic. Keep Coach Bonk accessible. Reserve space near spawn for gloves, eggs and rebirths. Show Strength, the current gain and each bag’s unlock requirement on desktop and touch.
 

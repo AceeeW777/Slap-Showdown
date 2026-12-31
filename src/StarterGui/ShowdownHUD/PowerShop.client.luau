@@ -78,8 +78,11 @@ local function refresh()
     local s=P[current]
     local balance=p:GetAttribute("Wins") or 0
     wallet.Text=balance.." WINS"
-    local owned=p:GetAttribute("PowerOwned_"..current)
+    local owned=current=="Starter" or p:GetAttribute("PowerOwned_"..current)
     local equipped=p:GetAttribute("Power")==current
+    if current=="Starter" then
+        equipped=not p:GetAttribute("Power") and not p:GetAttribute("Skin") and not p:GetAttribute("Gear_Mitten") and not p:GetAttribute("Gear_Nova")
+    end
     for id,row in rows do
         row.BackgroundColor3=C(id==current and "334D78" or "1B2942")
         row.Price.Text=p:GetAttribute("Power")==id and "ON" or p:GetAttribute("PowerOwned_"..id) and "OWN" or tostring(P[id][2])
@@ -88,6 +91,7 @@ local function refresh()
     title.TextColor3=C(s[5])
     description.Text=s[3].."× training   /   "..s[7]
     buy.Text=waiting and "SAVING…" or equipped and "UNEQUIP" or owned and "EQUIP" or (confirm and "CONFIRM   •   " or "BUY + EQUIP   •   ")..s[2].." WINS"
+    if current=="Starter" then buy.Text=equipped and "EQUIPPED" or "EQUIP FREE" end
     buy.BackgroundColor3=C((owned or balance>=s[2]) and "1767DB" or "35425C")
     note.Text=owned and "Permanent ownership" or "Permanent unlock   /   Automatic KO effect"
 end
@@ -145,13 +149,14 @@ end)
 close.Activated:Connect(function() bg.Visible=false end)
 buy.Activated:Connect(function()
     if waiting then return end
-    local owned=p:GetAttribute("PowerOwned_"..current)
+    local owned=current=="Starter" or p:GetAttribute("PowerOwned_"..current)
     if not owned and not confirm then
         if (p:GetAttribute("Wins") or 0)<P[current][2] then note.Text="Earn more Wins at the bridge" return end
         confirm=true
         refresh()
         return
     end
+    if current=="Starter" then shared.Equip:FireServer("Starter") return end
     waiting=true
     refresh()
     shop:FireServer(owned and (p:GetAttribute("Power")==current and "Remove" or "Equip") or "Buy",current)
@@ -165,4 +170,32 @@ end)
 for _,id in P.order do
     p:GetAttributeChangedSignal("PowerOwned_"..id):Connect(refresh)
 end
-for _,attr in {"Wins","Power"} do p:GetAttributeChangedSignal(attr):Connect(refresh) end
+for _,attr in {"Wins","Power","Skin","Gear_Nova","Gear_Mitten"} do p:GetAttributeChangedSignal(attr):Connect(refresh) end
+
+-- Physical display opens the same catalog. Only Action can request a purchase.
+local function updateSigns()
+    local gallery=workspace.ShowdownArena:FindFirstChild("GloveGallery")
+    if not gallery then return end
+    for _,f in gallery:GetChildren() do
+        local id=f.Name
+        local pad=f:FindFirstChild("Pedestal")
+        local board=f:FindFirstChild("Plaque")
+        local details=board and board:FindFirstChild("Details",true)
+        if pad and details and P[id] then
+            local owned=id=="Starter" or p:GetAttribute("PowerOwned_"..id)
+            local state=owned and "OWNED" or "LOCKED"
+            if p:GetAttribute("Power")==id then state="ON" end
+            local price=id=="Starter" and "FREE" or P[id][2].." WINS"
+            local value=P[id][3].."×  •  "..price.."  •  "..state
+            if details.Text~=value then details.Text=value end
+        end
+    end
+end
+game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt,who)
+    if who~=p or prompt.Name~="InspectGlove" or not open.Visible or waiting or bg.Visible then return end
+    local id=prompt.Parent:GetAttribute("DisplayId")
+    if id~="Starter" and not P.get(id) then return end
+    bg.Visible=true
+    selectGlove(id)
+end)
+while task.wait(.5) do updateSigns() end

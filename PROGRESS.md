@@ -1,5 +1,13 @@
 # Development handoff
 
+### 2026-12-31 · Blue gym and glove gallery
+
+Verified place 76374067063987 and universe 10796872547. Restore Team Create 79 for the complete pre-change layout. Unpublished 81 includes the new gym and gallery. Install the three matching scripts and run assets/BuildBlueGym.luau once against the pre-change layout. Existing training hierarchy retained. Four overlapping beacon and pylon parts moved to the gym edge. No HUD redesign or wider environment work.
+
+[Eight bays](BlueGym.jpg) · [Basic in play](GymTraining.jpg) · [Ten glove stands](GloveGallery.jpg) · [Eye-level approach](GalleryView.jpg)
+
+Solo checked all eight zones at zero rebirths, Basic auto-lock, shoulder rotation, bag displacement and Space release. Rule checks for each tier at its minimum and below where applicable passed. Walked the center aisle and both stairs. Starter and Thunder prompts opened the existing preview. Closing Thunder left Wins unchanged. An isolated in-memory fixture used the purchase handler and server transaction logic to check cancel, purchase, remove, equip, duplicates, unowned equip and insufficient funds. No persistent purchases. Studio Strength accrued normally. Higher tiers were not physically trained with unlocked profiles. Physical phone, shared sessions and persistence of new purchases remain unverified. Await producer review.
+
 ### 2026-12-31 · Phase 4.5 academy HUD
 
 Verified place 76374067063987 and universe 10796872547. Version 75 rollback, 77 unpublished. [Desktop](HUDDesktop.jpg), [phone](HUDPhone.jpg), [combat](HUDCombat.jpg), [inventory](HUDInventory.jpg), [cash shop](HUDShop.jpg), [power preview](HUDGloves.jpg), [rebirth](HUDRebirth.jpg). Desktop solo checked Basic, music mute and Coach. Landscape iPhone 13 simulation checked controls, menus, compact mode and cancel. Reverted device to default. Normal Studio Strength accrued during play. No spend or reset. Physical touch and portrait unverified.

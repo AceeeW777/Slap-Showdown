@@ -1,5 +1,9 @@
 # Issue register
 
+### 2026-12-31 · Blue gym and glove gallery
+
+The front signs obscured raised gloves from a low approach. Raised the deck from six to ten studs and extended both staircases. Verified both arrivals at root height 13.06 and confirmed all ten silhouettes in the gallery capture.
+
 ### 2026-12-31 · Phase 4.5 academy HUD
 
 Replaced an unsupported Rebirth glyph. Desktop Coach and music worked after adjusting layers. Recheck both on a physical phone.

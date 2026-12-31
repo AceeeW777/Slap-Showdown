@@ -169,10 +169,14 @@ local function glove(p)
         part(.39,0,1.38,.13,1.4,"0B885D")
         return
     end
-    if not Gear.has(p,"Nova") then return end
+
     local side=p:GetAttribute("BlueCorner") and "Left" or "Right"
     local hand=ch:FindFirstChild(side.."Hand") or ch:FindFirstChild(side.." Arm")
     if not hand then return end
+    if not Gear.has(p,"Nova") then
+        require(shared.Powers).build("Starter",hand,side=="Left")
+        return
+    end
     walkingTrail(build("Nova",side,hand),"Nova",ch)
 end
 function Gear.signature(p)
@@ -214,6 +218,15 @@ local cooldown={}
 shared.Equip.OnServerEvent:Connect(function(p,key)
     if type(key)~="string" or p:GetAttribute("PowerBusy") then return end
     local power=p:GetAttribute("Power")
+    if key=="Starter" then
+        if p:GetAttribute("InMatch") or os.clock()<(cooldown[p] or 0) then return end
+        cooldown[p]=os.clock()+.45
+        if power and require(script.Parent.Economy).power(p,"Remove",power)~="Removed" then return end
+        clearSkin(p)
+        for _,k in {"Nova","CosmicSnap","Mitten"} do p:SetAttribute("Gear_"..k,false) end
+        glove(p)
+        return
+    end
     if power and ((skins[key] or key=="Mitten") and p:GetAttribute("Owns_"..key)
         or (key=="Nova" or key=="CosmicSnap") and (admins[p.UserId] or p:GetAttribute("Owns_"..key))) then
         if require(script.Parent.Economy).power(p,"Remove",power)~="Removed" then return end

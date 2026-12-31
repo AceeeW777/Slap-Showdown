@@ -2,6 +2,12 @@
 
 ## Simulator roadmap
 
+### 2026-12-31 · Blue gym and glove gallery
+
+- [x] Build two four-bay training columns, open center approach and two rows of five glove displays with side stairs.
+- [x] Verify all zones and tier rules, inspect and cancel, isolate buy and equip tests and capture evidence.
+- [ ] Later check upper-tier training on unlocked profiles and physical phone readability.
+
 ### 2026-12-31 · Phase 4.5 academy HUD
 
 - [x] Refresh lobby navigation, counters, progress, menus, combat and automatic training feedback.\n- [ ] Verify physical touch and portrait layout.

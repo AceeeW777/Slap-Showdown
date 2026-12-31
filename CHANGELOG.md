@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-31 · Blue gym and glove gallery
+
+Version 81 adds eight themed mini-rings and ten inspectable glove pedestals. Starter is the default free glove. Nightfall and Void Crusher remain in the full shop. Unpublished.
+
 ### 2026-12-31 · Phase 4.5 academy HUD
 
 Added a responsive visual layer using the existing action handlers, UI shapes and glyphs. Unpublished.

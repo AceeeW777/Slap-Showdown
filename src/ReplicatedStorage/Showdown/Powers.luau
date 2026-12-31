@@ -1,5 +1,6 @@
 -- Name, Wins, gain, shell, luminous inlay, hardware, finisher
 local P={
+    Starter={"Starter",0,1,"BA1835","FF4745","FFF5E3","Classic slap"},
     Meteor={"Meteor Palm",350,20,"472738","FF631E","FFB74E","Orbital launch"},
     Thunder={"Thunder Palm",5,1.5,"243B86","79F8FF","FFF256","Lightning strike"},
     Inferno={"Inferno Fist",15,2,"8D192F","FF4821","FFCC46","Fire blast"},
@@ -20,7 +21,7 @@ end
 local V,F,A=Vector3.new,CFrame.new,CFrame.Angles
 local ball,cyl=Enum.PartType.Ball,Enum.PartType.Cylinder
 function P.build(id,hand,left)
-    local spec=P.get(id)
+    local spec=id=="Starter" and P.Starter or P.get(id)
     local base,light,trim=spec[4],spec[5],spec[6]
     local model=Instance.new("Model")
     model.Name="PowerGlove"
@@ -67,7 +68,10 @@ function P.build(id,hand,left)
         local t=i*math.pi*2/n
         part("Insignia",.76,r*math.cos(t),r*math.sin(t),.18,w,d,c,A(t+(twist or 0),0,0))
     end
-    if id=="Meteor" then
+    if id=="Starter" then
+        part("Padding",.59,.01,0,.57,1.13,1.52,base,nil,ball)
+        part("Patch",.87,0,0,.05,.34,.73,trim)
+    elseif id=="Meteor" then
         for i=-2,2 do
             local h=1.16-.23*math.abs(i)
             part("Exhaust",.64,.59,i*.28,.28,h,.25,trim,A(i*.13,0,0),ball)
