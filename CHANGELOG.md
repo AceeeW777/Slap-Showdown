@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-31 · Phase 4.5 academy HUD
+
+Added a responsive visual layer using the existing action handlers, UI shapes and glyphs. Unpublished.
+
 ### 2026-12-31 · Phase 4
 
 Added the Wins Shop, eleven original power gloves, persistent equipment, combat visuals and training bonuses. Adjusted the active training timer to limit frame drift. Unpublished Studio 73.

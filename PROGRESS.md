@@ -1,5 +1,9 @@
 # Development handoff
 
+### 2026-12-31 · Phase 4.5 academy HUD
+
+Verified place 76374067063987 and universe 10796872547. Version 75 rollback, 77 unpublished. [Desktop](HUDDesktop.jpg), [phone](HUDPhone.jpg), [combat](HUDCombat.jpg), [inventory](HUDInventory.jpg), [cash shop](HUDShop.jpg), [power preview](HUDGloves.jpg), [rebirth](HUDRebirth.jpg). Desktop solo checked Basic, music mute and Coach. Landscape iPhone 13 simulation checked controls, menus, compact mode and cancel. Reverted device to default. Normal Studio Strength accrued during play. No spend or reset. Physical touch and portrait unverified.
+
 ## 2026-12-31 · Phase 4 power gloves
 
 Verified place 76374067063987 and universe 10796872547. Team Create rollback 70 contains BeforePowerGloves. Use unpublished 73. Normal Studio store and 100 HP verified. Checked nine script lengths against the local source allowing for trailing newlines.

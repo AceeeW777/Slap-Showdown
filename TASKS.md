@@ -2,6 +2,10 @@
 
 ## Simulator roadmap
 
+### 2026-12-31 · Phase 4.5 academy HUD
+
+- [x] Refresh lobby navigation, counters, progress, menus, combat and automatic training feedback.\n- [ ] Verify physical touch and portrait layout.
+
 ### Phase 4 power gloves
 
 - [x] Add eleven permanent Wins gloves, rotating previews, mutually exclusive equipment, fractional gains and cosmetic knockout sequences.

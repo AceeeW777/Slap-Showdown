@@ -1,5 +1,9 @@
 # Issue register
 
+### 2026-12-31 · Phase 4.5 academy HUD
+
+Replaced an unsupported Rebirth glyph. Desktop Coach and music worked after adjusting layers. Recheck both on a physical phone.
+
 ## SS-009 · Phase 4 verification
 
 Meteor initially errored on vector construction. Corrected the constructor calls and observed a full Coach KO and visual travel. The floating distance label was missing in a replay capture. Replaced it with a HUD label. Creation and cleanup passed an Edit fixture, rendered visibility pending. Basic initially gave 42 instead of 45 over ten seconds at 1.5×. Preserving fractional frame overshoot gave 45 on retest.

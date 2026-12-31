@@ -2,6 +2,10 @@
 
 ## Approved simulator direction
 
+### 2026-12-31 · Phase 4.5 academy HUD
+
+Shop opens cash crates. Gloves opens the Wins catalog. Settings toggles compact mode. Progress moves above the phone jump area and training displays total gain with a jump hint.
+
 The producer approved a seven-phase transition on 2026-12-30. The [roadmap](TASKS.md#simulator-roadmap) tracks delivery. The match and economy sections below describe the existing game during development.
 
 ### Phase 1 training academy
