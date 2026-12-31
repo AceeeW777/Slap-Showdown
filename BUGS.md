@@ -1,5 +1,9 @@
 # Issue register
 
+## SS-008 · Legacy payout regression check
+
+Load an old profile with a paid clear and walk onto its pad. No second award occurred. Stage travel remained available. Repeated callback and claim checks awarded only once. The floating label was difficult to read in the approach view, so pads also display the amount on their surface.
+
 ## Phase 3 verification gap
 
 A simulated write failure while training left the profile unchanged. A timeout after a successful remote write remains untested. Rejoin to verify any unconfirmed result. Future QA should interrupt the datastore response and check the saved count, Strength and clears after reconnecting.

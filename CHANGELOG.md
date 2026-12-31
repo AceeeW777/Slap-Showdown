@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-31 · Wins collection
+
+Unpublished version 69 moves Wins from stage knockouts to optional walk-on pads. Successful collection banks one reward and resets the bridge run.
+
 ### 2026-12-30 · Phase 3 rebirths
 
 Added the lobby confirmation panel, server-validated persistent resets and training-to-spawn handoff in unpublished Studio version 64. Strength flushes check the rebirth count to avoid carrying earlier gains forward.

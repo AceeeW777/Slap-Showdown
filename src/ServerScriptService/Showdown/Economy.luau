@@ -29,6 +29,7 @@ local function sync(p,d)
         p:SetAttribute("RebirthCost",cost(d.rebirths))
     end
     p:SetAttribute("Wins",d.wins or 0)
+    p:SetAttribute("PadMask",d.padMask or 0)
     p:SetAttribute("Cleared",d.cleared or 0)
     profiles[p]=d
     p:SetAttribute("Cash",d.cash)
@@ -77,14 +78,41 @@ local function transact(p,change)
 end
 function Economy.stageWin(p,s,receipt)
     if not profiles[p] then return false end
+    local previous=profiles[p].stageReceipt
     local ok=transact(p,function(d)
+        if previous~=d.stageReceipt then return end
         local cleared=d.cleared or 0
         if s.id>cleared+1 or d.stageReceipt==receipt then return end
         d.stageReceipt=receipt
-        d.wins=(d.wins or 0)+s.wins
+        -- Legacy clears paid on KO, so only new victories create claims.
+        d.padMask=bit32.bor(d.padMask or 0,2^(s.id-1))
         d.cleared=math.max(cleared,s.id)
     end)
     return ok and profiles[p] and profiles[p].stageReceipt==receipt
+end
+
+local function eligible(d,s)
+    return d and (d.cleared or 0)>=s.id and bit32.btest(d.padMask or 0,2^(s.id-1))
+end
+
+function Economy.collect(p,s)
+    local profile=profiles[p]
+    if not ready[p] or not eligible(profile,s) then return "BEAT STAGE "..s.id.." FIRST" end
+    if busy[p] or flushing[p] or not Economy.returnToSpawn then return "STEP BACK AND RETRY" end
+    local expected=profile.stageReceipt
+    local receipt=game.HttpService:GenerateGUID(false)
+    p:SetAttribute("Collecting",true)
+    local ok=transact(p,function(d)
+        if expected~=d.stageReceipt or not eligible(d,s) then return end
+        d.stageReceipt=receipt
+        d.padMask=0
+        d.cleared=0
+        d.wins=(d.wins or 0)+s.wins
+    end)
+    local success=ok and profiles[p] and profiles[p].stageReceipt==receipt
+    if success and p.Parent==Players then Economy.returnToSpawn(p) end
+    p:SetAttribute("Collecting",nil)
+    return success and ("+"..s.wins.." WINS  •  NEW RUN") or "CHECK SAVE AND RETRY"
 end
 
 function Economy.reward(p,won,practice)
@@ -158,7 +186,7 @@ local function flush(p)
     flushing[p]=nil
 end
 local function reset(p,expected)
-    if not ready[p] or busy[p] or flushing[p] or p:GetAttribute("Rebirthing") then return "Try again shortly" end
+    if p:GetAttribute("Collecting") or not ready[p] or busy[p] or flushing[p] or p:GetAttribute("Rebirthing") then return "Try again shortly" end
     if expected~=p:GetAttribute("Rebirths") then return "Reopen to refresh" end
     if p:GetAttribute("InMatch") then return "Finish your match first" end
     local h=p.Character and p.Character:FindFirstChildOfClass("Humanoid")
@@ -174,6 +202,8 @@ local function reset(p,expected)
             if (d.rebirths or 0)~=expected or (d.strength or 0)+unsaved<price then return end
             d.rebirthReceipt=receipt
             d.strength=0
+            d.padMask=0
+            d.stageReceipt=receipt
             d.cleared=0
             d.rebirths=expected+1
         end)

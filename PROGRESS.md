@@ -1,5 +1,11 @@
 # Development handoff
 
+## 2026-12-31 · Optional Wins collection
+
+Verified place 76374067063987 and universe 10796872547. Team Create rollback 67 and unpublished version 69. Run assets/AddWinsPads.luau once after ExpandBridge on a fresh build. All 15 pads verified at X 15 and five studs beyond the opponent. [Stage 3 approach](WinsPad.jpg).
+
+Isolated solo legacy profile started with one paid clear and 40 Wins. Stage 1 pad refused payment. Timed fights with scripted meter input cleared 2 and 3. Walked past 2 without payment. Forced write failure at 3 preserved both claims across rejoin. Walking onto 3 then gave 43 total, zero clears and zero claims, all 14 gates closed and lobby return. Strength continued growing. Two rebirths, cash and inventory flag survived. Repeated entry, bypass and another rejoin confirmed no extra payout. A fixture repeated the update callback and collection with a single award. Normal datastore restored. Mobile readability, concurrent servers and ambiguous network timeouts remain unchecked. Pause for producer review.
+
 ## 2026-12-30 · Phase 3 rebirths
 
 Verified place 76374067063987 and universe 10796872547. Team Create rollback 62 includes ServerStorage.BeforeRebirth. Unpublished version 64 matches all four edited scripts. Test profile seeding and failure injection removed. Normal Studio store restored.

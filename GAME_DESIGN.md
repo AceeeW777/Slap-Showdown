@@ -31,7 +31,7 @@ Stage 1 sits at the lobby edge. The bridge continues outward through Stage 15. E
 
 Stage 1 starts at Z −182. Each subsequent stage is 40 studs farther out. A translucent red wall halfway to the next stage disappears individually on a saved clear. The server returns bypassing players six studs before the first locked wall. Finish a fight six studs before its opponent.
 
-Use the Challenge prompt to enter an available ring. A first clear unlocks the next opponent. Each replay KO pays the listed Wins again. Stage fights grant no cash. Strength at entry divided by the recommendation gives ratio r. Multiply incoming base damage by clamp(1.6 − 0.6r, 0.55, 1.6) and outgoing by clamp(0.4 + 0.6r, 0.4, 2), round, then apply timed defense. PvP and Coach Bonk retain their own rules.
+Use the Challenge prompt to enter an available ring. A first clear unlocks the next opponent. A victory opens its side pad without paying Wins. Walk past to continue or step onto any earned pad to bank only its listed amount. A cashout returns you to spawn and clears all gates and claims for the next run. Repeated victories on one stage do not stack. Legacy paid clears retain traversal access but require a fresh victory for pad eligibility. Rebirth discards uncollected claims. Stage fights grant no cash. Strength at entry divided by the recommendation gives ratio r. Multiply incoming base damage by clamp(1.6 − 0.6r, 0.55, 1.6) and outgoing by clamp(0.4 + 0.6r, 0.4, 2), round, then apply timed defense. PvP and Coach Bonk retain their own rules.
 
 | Stage | Opponent | Recommended Strength | Wins |
 | ---: | --- | ---: | ---: |

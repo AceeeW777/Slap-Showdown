@@ -1,5 +1,5 @@
 local Fighters=require(script.Parent.Fighters)
-local Stages={}
+local Stages={pads={}}
 local names={"Toast Toby","Mint Mira","Zip Zane","Berry Bea","Baron Brass","Ice Ivy","Lime Lou","Flare Finn","Violet Vee","Duke Dynamo","Jet Jade","Ruby Rush","Solar Sid","Echo Ember","Queen Quake"}
 local targets={25,60,110,180,300,450,650,900,1200,1600,2100,2700,3400,4200,5200}
 local prizes={1,2,3,4,8,10,12,15,18,30,35,40,50,60,100}
@@ -46,6 +46,24 @@ function Stages.mount(challenge)
         local pad=folder.ReservedOpponent
         local s={id=i,name=name,target=targets[i],wins=prizes[i],boss=i%5==0,
             color=Color3.fromHex(colors[i]),position=pad.Position}
+        local cash=folder.WinsPad
+        cash:SetAttribute("Wins",s.wins)
+        Stages.pads[cash]=s
+        local surface=Instance.new("SurfaceGui")
+        surface.Name="Amount"
+        surface.Face=Enum.NormalId.Top
+        surface.CanvasSize=Vector2.new(400,400)
+        surface.SizingMode=Enum.SurfaceGuiSizingMode.FixedSize
+        surface.LightInfluence=0
+        local amount=Instance.new("TextLabel")
+        amount.Size=UDim2.fromScale(1,1)
+        amount.BackgroundTransparency=1
+        amount.TextColor3=Color3.fromHex("101C35")
+        amount.Font=Enum.Font.GothamBlack
+        amount.TextSize=65
+        amount.Text="CASH OUT\n+"..s.wins.." WINS"
+        amount.Parent=surface
+        surface.Parent=cash
         local old=pad:FindFirstChildOfClass("BillboardGui")
         if old then old:Destroy() end
         local group=Instance.new("Folder",folder)
@@ -68,7 +86,7 @@ function Stages.mount(challenge)
         label.TextColor3=s.boss and Color3.fromHex("FFD445") or Color3.fromHex("DCFFFF")
         label.Font=Enum.Font.GothamBold
         label.TextSize=15
-        label.Text=(s.boss and "BOSS " or "STAGE ")..i.."  /  "..name.."\nRec. "..s.target.." STR   •   +"..s.wins.." Wins"
+        label.Text=(s.boss and "BOSS " or "STAGE ")..i.."  /  "..name.."\nRec. "..s.target.." STR  •  Pad +"..s.wins.." Wins"
         pad:SetAttribute("ChallengeInfo",label.Text)
         Instance.new("UICorner",label)
         local prompt=Instance.new("ProximityPrompt",model.Jersey)

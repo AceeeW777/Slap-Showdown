@@ -116,7 +116,7 @@ local function play(m)
             if m.stage then
                 if attacker==1 and m.participated and m.participated[m.a] then
                     local savedWin=Economy.stageWin(m.a,m.stage,m.receipt)
-                    send(m.a,"StageNotice",savedWin and ("+"..m.stage.wins.." WINS") or "CHECK SAVE")
+                    send(m.a,"StageNotice",savedWin and ("PAD "..m.stage.id.." OPEN  •  +"..m.stage.wins..")") or "CHECK SAVE")
                 end
             elseif m.participated and m.participated[m.a] then Economy.reward(m.a,attacker==1,not m.b) end
             if m.b and m.participated and m.participated[m.b] then Economy.reward(m.b,attacker==2,false) end
@@ -145,6 +145,7 @@ local function play(m)
 end
 
 local function launch(index,a,b,stage)
+    if a:GetAttribute("Collecting") or (b and b:GetAttribute("Collecting")) then return end
     if a:GetAttribute("Rebirthing") or (b and b:GetAttribute("Rebirthing")) then return end
     local m={a=a,b=b,stage=stage}
     if stage then
@@ -195,6 +196,35 @@ local function challenge(p,s)
 end
 Stages.mount(challenge)
 
+-- Check server positions, never client touch reports. Rearm after leaving.
+local standing={}
+local function checkPad(p)
+    local ch=p.Character
+    local root=ch and ch:FindFirstChild("HumanoidRootPart")
+    local h=ch and ch:FindFirstChildOfClass("Humanoid")
+    if not root or not h or h.Health<=0 then standing[p]=nil return end
+    if playing[p] or root.Anchored or h.Sit or p:GetAttribute("Rebirthing")
+        or p:GetAttribute("Collecting") or p:GetAttribute("TrainingLocked") then return end
+    for pad,s in Stages.pads do
+        local delta=pad.CFrame:PointToObjectSpace(root.Position)
+        if math.abs(delta.X)<=pad.Size.X/2 and math.abs(delta.Z)<=pad.Size.Z/2
+            and delta.Y>0 and delta.Y<7 then
+            if standing[p]==pad or h.FloorMaterial==Enum.Material.Air then return end
+            local params=RaycastParams.new()
+            params.FilterType=Enum.RaycastFilterType.Include
+            params.FilterDescendantsInstances={pad}
+            if not workspace:Raycast(root.Position,Vector3.new(0,-7,0),params) then return end
+            standing[p]=pad
+            task.spawn(function()
+                local message=Economy.collect(p,s)
+                send(p,"StageNotice",message)
+            end)
+            return
+        end
+    end
+    standing[p]=nil
+end
+
 local function check(index)
     local ring=rings["Ring"..index]
     local pair={}
@@ -225,6 +255,7 @@ local function check(index)
 end
 task.spawn(function()
     while true do
+        for _,p in Players:GetPlayers() do checkPad(p) end
         for i=1,ringCount do check(i) end
         task.wait(.12)
     end
@@ -256,6 +287,7 @@ input.OnServerEvent:Connect(function(p,action,id)
 end)
 Players.PlayerRemoving:Connect(function(p)
     local match=playing[p]
+    standing[p]=nil
     requests[p]=nil
     if match and not match.finished and (match.a==p or match.b==p) then match.left=p end
 end)

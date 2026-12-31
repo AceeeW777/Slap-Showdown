@@ -2,6 +2,11 @@
 
 ## Simulator roadmap
 
+### Wins collection before Phase 4
+
+- [x] Replace KO payouts with individual stage claims. Walk onto one side pad to bank its amount and restart the run.
+- [x] Verify legacy saves, continuation, failure, rejoin, gates, duplicate prevention and spawn return in isolated solo play.
+
 ### Phase 3 rebirths
 
 - [x] Show cost, permanent rate, next unlock and reset summary with explicit confirm and cancel.

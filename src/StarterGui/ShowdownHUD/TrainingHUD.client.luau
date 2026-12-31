@@ -110,11 +110,30 @@ while task.wait(.08) do
     local lane=workspace.ShowdownArena:FindFirstChild("ChallengePath")
     if shown and lane then
         for _,folder in lane:GetChildren() do
+            local cash=folder:FindFirstChild("WinsPad")
+            if cash and cash:GetAttribute("Wins") and cash:FindFirstChild("Sign") and cash.Sign:FindFirstChild("TextLabel") then
+                local i=cash:GetAttribute("Stage")
+                local active=bit32.btest(p:GetAttribute("PadMask") or 0,2^(i-1))
+                local action=active and "CASH OUT" or "BEAT "..i
+                local text=action.."  •  +"..cash:GetAttribute("Wins").." WINS\n"..(active and "Restart at Stage 1" or "Locked")
+                local surface=cash:FindFirstChild("Amount")
+                if surface and surface:FindFirstChild("TextLabel") then
+                    local floorText=(active and "CASH OUT" or "LOCKED").."\n+"..cash:GetAttribute("Wins").." WINS"
+                    if surface.TextLabel.Text~=floorText then
+                        surface.TextLabel.Text=floorText
+                        surface.TextLabel.TextColor3=Color3.fromHex(active and "101C35" or "E0EEFF")
+                    end
+                end
+                if cash.Sign.TextLabel.Text~=text then
+                    cash.Sign.TextLabel.Text=text
+                    cash.Color=Color3.fromHex(active and "36E7AD" or "455471")
+                    cash.Sign.TextLabel.TextColor3=Color3.fromHex(active and "7FFFE2" or "CAD7EE")
+                end
+            end
             local pad=folder:FindFirstChild("ReservedOpponent")
             if pad and (root.Position-pad.Position).Magnitude<10 and pad:GetAttribute("ChallengeInfo") then
                 info.Text=pad:GetAttribute("ChallengeInfo")
                 info.Visible=true
-                break
             end
         end
     end
