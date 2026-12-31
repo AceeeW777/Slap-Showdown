@@ -9,6 +9,15 @@ local rng=Random.new()
 local pending,ready,flushing={},{},{}
 local profiles,busy,last={},{},{}
 local Economy={}
+local powers=require(shared.Powers)
+local shop=Instance.new("RemoteEvent")
+shop.Name="PowerShop"
+shop.Parent=shared
+local function wear(p,id)
+    local spec=powers.get(id)
+    p:SetAttribute("Power",spec and id or nil)
+    p:SetAttribute("PowerGain",spec and spec[3] or 1)
+end
 local rebirth=Instance.new("RemoteEvent")
 rebirth.Name="Rebirth"
 rebirth.Parent=shared
@@ -27,10 +36,12 @@ local function sync(p,d)
         p:SetAttribute("Strength",d.strength)
         p:SetAttribute("Rebirths",d.rebirths)
         p:SetAttribute("RebirthCost",cost(d.rebirths))
+        if d.powers and d.equippedPower and d.powers[d.equippedPower] then wear(p,d.equippedPower) end
     end
     p:SetAttribute("Wins",d.wins or 0)
     p:SetAttribute("PadMask",d.padMask or 0)
     p:SetAttribute("Cleared",d.cleared or 0)
+    for id in d.powers or {} do p:SetAttribute("PowerOwned_"..id,true) end
     profiles[p]=d
     p:SetAttribute("Cash",d.cash)
     for key in d.owned do p:SetAttribute("Owns_"..key,true) end
@@ -76,6 +87,41 @@ local function transact(p,change)
     if p.Parent then remote:FireClient(p,"Error","Save unavailable. Check balance.") end
     return false
 end
+function Economy.power(p,action,id)
+    local spec=powers.get(id)
+    if not spec or (action~="Buy" and action~="Equip" and action~="Remove") then return "Invalid request" end
+    if not ready[p] or busy[p] or p:GetAttribute("InMatch") or p:GetAttribute("Rebirthing")
+        or p:GetAttribute("Collecting") or os.clock()<(last[p] or 0) then return "Try again shortly" end
+    last[p]=os.clock()+.45
+    local profile=profiles[p]
+    local owned=profile.powers and profile.powers[id]
+    if action=="Buy" and owned then return "Already owned" end
+    if action=="Buy" and (profile.wins or 0)<spec[2] then return "More Wins needed" end
+    if action~="Buy" and not owned then return "Not owned" end
+    if action=="Remove" and p:GetAttribute("Power")~=id then return "Not equipped" end
+    local receipt=game.HttpService:GenerateGUID(false)
+    p:SetAttribute("PowerBusy",true)
+    local ok=transact(p,function(d)
+        d.powers=d.powers or {}
+        if action=="Buy" then
+            if d.powers[id] or (d.wins or 0)<spec[2] then return end
+            d.wins-=spec[2]
+            d.powers[id]=true
+        elseif not d.powers[id] then return end
+        if action=="Remove" then d.equippedPower=nil else d.equippedPower=id end
+        d.powerReceipt=receipt
+    end)
+    local saved=ok and profiles[p] and profiles[p].powerReceipt==receipt
+    if saved then wear(p,profiles[p].equippedPower) end
+    p:SetAttribute("PowerBusy",nil)
+    if not saved then return "Save unconfirmed. Check inventory." end
+    return action=="Remove" and "Removed" or "Equipped"
+end
+shop.OnServerEvent:Connect(function(p,action,id)
+    local message=Economy.power(p,action,id)
+    if p.Parent==Players then shop:FireClient(p,message) end
+end)
+
 function Economy.stageWin(p,s,receipt)
     if not profiles[p] then return false end
     local previous=profiles[p].stageReceipt

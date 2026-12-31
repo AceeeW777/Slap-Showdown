@@ -55,6 +55,24 @@ Use the Challenge prompt to enter an available ring. A first clear unlocks the n
 
 Open Rebirth under Shop. Review the reset, then confirm or cancel. At n rebirths the cost is 2,000 × (n + 1) × 2^min(n, 7) Strength. The first two thresholds are 2,000 and 8,000. All Strength resets, including surplus. Stage clears reset and gates relock. Return to spawn outside training. Keep Wins, cash, inventory and bag access. Permanent passive and active gain multiplier is 1 + n. Each of the first seven rebirths opens the next bag through Celestial. Combat prevents rebirth.
 
+#### Phase 4 power gloves
+
+Open Wins Shop in the lobby to inspect a rotating 3D preview, confirm a purchase, equip owned power gloves or remove one. A purchase equips the glove. Ownership and selection persist. The multiplier applies once to passive and active training and stacks multiplicatively with rebirths. Combat damage stays unchanged. The equipped power determines the cosmetic finisher on a server-confirmed KO. Meteor launches a client-only double along a 460-stud arc.
+
+| Glove | Wins | Training | Finisher |
+| --- | ---: | ---: | --- |
+| Thunder Palm | 5 | 1.5× | Lightning strike |
+| Inferno Fist | 15 | 2× | Fire blast |
+| Frostbite | 30 | 3× | Ice prison |
+| Elastic Hand | 50 | 4× | Slingshot |
+| Gravity Breaker | 80 | 5× | Crater drive |
+| Nightfall | 120 | 7× | Shadow barrage |
+| Solar Emperor | 180 | 10× | Miniature sun |
+| Void Crusher | 250 | 15× | Vortex |
+| Meteor Palm | 350 | 20× | Orbital launch |
+| Timebreaker | 500 | 30× | Stopped clock |
+| Celestial Gauntlet | 750 | 50× | Reality fracture |
+
 #### Later roadmap
 
 Defeat 15 increasingly powerful NPCs for Wins, with bosses every fifth stage. Show recommended Strength and allow early challenges. Keep timed attack and defense. Rebirth resets Strength and stage progress while preserving Wins, unlocked gear and pets. Rebirth bonuses increase linearly forever.

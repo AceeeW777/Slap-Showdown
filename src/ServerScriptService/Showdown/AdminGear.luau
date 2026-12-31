@@ -99,6 +99,18 @@ local function glove(p)
     if old then old:Destroy() end
     local mitten=ch:FindFirstChild("Peppermint")
     if mitten then mitten:Destroy() end
+    local prev=ch:FindFirstChild("PowerGlove")
+    if prev then prev:Destroy() end
+    local power=p:GetAttribute("Power")
+    if power then
+        clearSkin(p)
+        for _,key in {"Nova","CosmicSnap","Mitten"} do p:SetAttribute("Gear_"..key,false) end
+        local left=p:GetAttribute("BlueCorner")
+        local side=left and "Left" or "Right"
+        local hand=ch:FindFirstChild(side.."Hand") or ch:FindFirstChild(side.." Arm")
+        if hand then require(shared.Powers).build(power,hand,left) end
+        return
+    end
     local skin=skins[p:GetAttribute("Skin")]
     if skin or p:GetAttribute("Gear_Mitten") then
         local side=p:GetAttribute("BlueCorner") and "Left" or "Right"
@@ -165,6 +177,7 @@ local function glove(p)
 end
 function Gear.signature(p)
     if not p or not p.Character then return nil end
+    if p:GetAttribute("Power") then return "Power" end
     if Gear.has(p,"Nova") and p.Character:FindFirstChild("Cosmic Gauntlet") then return "Nova" end
     local skin=skins[p:GetAttribute("Skin")]
     local m=p.Character:FindFirstChild("Peppermint")
@@ -187,6 +200,7 @@ local function register(p)
     Gear.grantSound(p)
     p:SetAttribute("AdminItems",true)
     end
+    p:GetAttributeChangedSignal("Power"):Connect(function() glove(p) end)
     p.CharacterAdded:Connect(function(ch)
         ch:WaitForChild("HumanoidRootPart",8)
         task.delay(.6,glove,p)
@@ -198,7 +212,12 @@ Players.PlayerAdded:Connect(register)
 for _,p in Players:GetPlayers() do register(p) end
 local cooldown={}
 shared.Equip.OnServerEvent:Connect(function(p,key)
-    if type(key)~="string" then return end
+    if type(key)~="string" or p:GetAttribute("PowerBusy") then return end
+    local power=p:GetAttribute("Power")
+    if power and ((skins[key] or key=="Mitten") and p:GetAttribute("Owns_"..key)
+        or (key=="Nova" or key=="CosmicSnap") and (admins[p.UserId] or p:GetAttribute("Owns_"..key))) then
+        if require(script.Parent.Economy).power(p,"Remove",power)~="Removed" then return end
+    end
     if skins[key] and p:GetAttribute("Owns_"..key) then
         if os.clock()<(cooldown[p] or 0) then return end
         cooldown[p]=os.clock()+.2

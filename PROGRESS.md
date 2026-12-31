@@ -1,5 +1,15 @@
 # Development handoff
 
+## 2026-12-31 · Phase 4 power gloves
+
+Verified place 76374067063987 and universe 10796872547. Team Create rollback 70 contains BeforePowerGloves. Use unpublished 73. Normal Studio store and 100 HP verified. Checked nine script lengths against the local source allowing for trailing newlines.
+
+Isolated solo profile with 400 Wins bought [Meteor Palm](MeteorShop.jpg) through the confirmation UI for 350. Unowned equip, insufficient funds, simulated failed writes and duplicate purchase did not debit Wins. Rejoin restored Meteor and 50 Wins. [Full-health Coach knockout](MeteorTest.jpg) measured 331 studs of visual travel over 1.5 seconds. [Launch replay](MeteorFlight.jpg) used a dummy. The ten other designs ran through 20 isolated client hit and KO events with zero remaining effect folders. Later timing and HUD refinements still need in-match review. A temporary Edit fixture verified creation and removal of the replacement distance HUD, not its rendered appearance.
+
+Thunder passive gained 4.5 in three seconds and Basic gained 45 in ten after cadence correction. Meteor Basic gained 180 in three seconds. Equipping existing gear removed the power bonus. Two purchased gloves and the selected glove survived rejoining. The final QA helper failed to isolate a brief solo start after automatic review rejected rewriting Economy. Stopped immediately after tool return. Possible passive Strength on the normal Studio profile. Do not use that helper again. No production publication, independent multiplayer or Phase 5 work.
+
+Next verify remaining glove purchases and full matches, touch layout, both wrists, spectators and distance HUD visibility in an isolated environment.
+
 ## 2026-12-31 · Optional Wins collection
 
 Verified place 76374067063987 and universe 10796872547. Team Create rollback 67 and unpublished version 69. Run assets/AddWinsPads.luau once after ExpandBridge on a fresh build. All 15 pads verified at X 15 and five studs beyond the opponent. [Stage 3 approach](WinsPad.jpg).

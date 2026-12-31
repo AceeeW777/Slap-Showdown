@@ -2,6 +2,12 @@
 
 ## Simulator roadmap
 
+### Phase 4 power gloves
+
+- [x] Add eleven permanent Wins gloves, rotating previews, mutually exclusive equipment, fractional gains and cosmetic knockout sequences.
+- [x] Test purchase rejection, duplication, confirmation, rejoin, training, a full Meteor knockout and isolated client effects.
+- [ ] Verify final distance HUD in play, all other full fights, physical touch and concurrent clients. Use a separate test place or dedicated isolated runner that stops on setup failure.
+
 ### Wins collection before Phase 4
 
 - [x] Replace KO payouts with individual stage claims. Walk onto one side pad to bank its amount and restart the run.

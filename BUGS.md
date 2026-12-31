@@ -1,5 +1,9 @@
 # Issue register
 
+## SS-009 · Phase 4 verification
+
+Meteor initially errored on vector construction. Corrected the constructor calls and observed a full Coach KO and visual travel. The floating distance label was missing in a replay capture. Replaced it with a HUD label. Creation and cleanup passed an Edit fixture, rendered visibility pending. Basic initially gave 42 instead of 45 over ten seconds at 1.5×. Preserving fractional frame overshoot gave 45 on retest.
+
 ## SS-008 · Legacy payout regression check
 
 Load an old profile with a paid clear and walk onto its pad. No second award occurred. Stage travel remained available. Repeated callback and claim checks awarded only once. The floating label was difficult to read in the approach view, so pads also display the amount on their surface.

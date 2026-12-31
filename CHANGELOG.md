@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 2026-12-31 · Phase 4
+
+Added the Wins Shop, eleven original power gloves, persistent equipment, combat visuals and training bonuses. Adjusted the active training timer to limit frame drift. Unpublished Studio 73.
+
 ### 2026-12-31 · Wins collection
 
 Unpublished version 69 moves Wins from stage knockouts to optional walk-on pads. Successful collection banks one reward and resets the bridge run.

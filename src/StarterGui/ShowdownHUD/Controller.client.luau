@@ -132,6 +132,7 @@ local function burst(target,damage,quality,peppermint,blocked,signature,contact)
     game.Debris:AddItem(text,.86)
     local sign=target==1 and -1 or 1
     contact=contact or origin*CFrame.new(sign*1.6,8.6,0)*CFrame.Angles(0,sign==1 and 0 or math.pi,0)
+    if signature=="Power" then return end
     Impact.play(contact,signature or (peppermint and "Mitten" or nil),quality,blocked)
 end
 local function strike()
@@ -344,6 +345,14 @@ shared.Motion.OnClientEvent:Connect(function(ch,side,damage,recoil,grade)
         if ch:FindFirstChild("Peppermint") and ch.Peppermint:FindFirstChild("PeppermintPrototype") then
             trail.Color=ColorSequence.new(C("FF244B"),C("FFF1DB"))
             trail.Lifetime=.11
+        end
+        local power=ch:FindFirstChild("PowerGlove")
+        if power then
+            local spec=require(shared.Powers).get(power:GetAttribute("Design"))
+            if spec then
+                trail.Color=ColorSequence.new(C(spec[5]),C(spec[6]))
+                trail.Lifetime=.29
+            end
         end
         local wake=ch:FindFirstChild("LegendaryWalk",true)
         if wake and wake:IsA("Trail") then

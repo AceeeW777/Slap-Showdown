@@ -107,6 +107,10 @@ local function play(m)
         local center=head and head.Position or origin*Vector3.new(other==1 and -2 or 2,8.8,0)
         local contact=CFrame.fromMatrix(center-axis*.65-Vector3.yAxis*.28,axis,Vector3.yAxis)
         announce(m,"Impact",result,damage,other,m.hp,grade,saved,soundKey,actor and actor:GetAttribute("Gear_Mitten")==true,signature,contact)
+        local power=actor and actor:GetAttribute("Power")
+        if power and damage>0 and not m.left then
+            announce(m,"PowerHit",power,contact,m.rigs[other].model,m.hp[other]==0)
+        end
         if soundKey then
             shared.SlapSound:FireAllClients(soundKey,m.ring:GetAttribute("RingFrame").Position,m.a,m.b)
         end
@@ -120,7 +124,10 @@ local function play(m)
                 end
             elseif m.participated and m.participated[m.a] then Economy.reward(m.a,attacker==1,not m.b) end
             if m.b and m.participated and m.participated[m.b] then Economy.reward(m.b,attacker==2,false) end
-            if Gear.has(actor,"CosmicSnap") and Gear.has(actor,"Nova") then
+            if power then
+                task.wait(2.85)
+                Fighters.knockout(m.rigs[other])
+            elseif Gear.has(actor,"CosmicSnap") and Gear.has(actor,"Nova") then
                 m.dusted=m.rigs[other].model
                 announce(m,"CosmicSnap",attacker)
                 shared.SnapFX:FireAllClients(m.rigs[attacker].model,m.rigs[other].model,m.rigs[attacker].side)
@@ -145,6 +152,7 @@ local function play(m)
 end
 
 local function launch(index,a,b,stage)
+    if a:GetAttribute("PowerBusy") or (b and b:GetAttribute("PowerBusy")) then return end
     if a:GetAttribute("Collecting") or (b and b:GetAttribute("Collecting")) then return end
     if a:GetAttribute("Rebirthing") or (b and b:GetAttribute("Rebirthing")) then return end
     local m={a=a,b=b,stage=stage}

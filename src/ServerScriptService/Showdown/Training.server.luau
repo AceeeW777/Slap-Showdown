@@ -107,7 +107,7 @@ local function update(p,now)
     local elapsed=math.floor(now-previous)
     ticks[p]=previous+elapsed
     local reb=p:GetAttribute("Rebirths")
-    local rate=rules.rate(reb,1,0)
+    local rate=rules.rate(reb,p:GetAttribute("PowerGain") or 1,0)
     if elapsed>0 then economy.train(p,rate*elapsed) end
     local f,dir=locate(p,reb)
     local name=f and f.Name
@@ -115,7 +115,8 @@ local function update(p,now)
     if not f or not locks[p] then return end
     local mult=rules.hit(f.Bag:GetAttribute("Tier"),reb,dir.Magnitude,true,false,now-(last[p] or -1))
     if mult==0 then return end
-    last[p]=now
+    -- Preserve fractional heartbeat overshoot without banking idle time.
+    last[p]=math.max((last[p] or (now-1))+1,now-.15)
     local amount=rate*mult
     economy.train(p,amount)
     remote:FireAllClients(f.Bag,p,amount,dir)

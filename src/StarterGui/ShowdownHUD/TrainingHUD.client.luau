@@ -140,7 +140,7 @@ while task.wait(.08) do
     hud.Visible=shown popup.Visible=shown and os.clock()<untilTime
     local reb=p:GetAttribute("Rebirths") or 0
     local strength=p:GetAttribute("Strength")
-    local rate=1+reb
+    local rate=(1+reb)*(p:GetAttribute("PowerGain") or 1)
     local status="+"..rate.." / SEC"
     local name=p:GetAttribute("TrainingZone")
     local gym=workspace.ShowdownArena:FindFirstChild("Training")
